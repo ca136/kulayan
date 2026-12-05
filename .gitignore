@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.react-router/
+
+# Secrets & local config
+.env
+.env.local
+.env.*.local
+.etsy-tokens.json
+
+# Generated migration data (contains shop snapshots & plans; commit selectively if desired)
+data/
+
+# OS & editor
+.DS_Store
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,23 @@
+{
+  "name": "kulayan-commerce",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  },
+  "scripts": {
+    "dev": "pnpm --filter storefront dev",
+    "build": "pnpm --filter storefront build",
+    "typecheck": "pnpm --filter storefront typecheck && pnpm --filter etsy-to-shopify typecheck",
+    "migrate": "pnpm --filter etsy-to-shopify start",
+    "migrate:build": "pnpm --filter etsy-to-shopify build",
+    "migrate:test": "pnpm --filter etsy-to-shopify test",
+    "test": "pnpm --filter etsy-to-shopify test"
+  }
+}

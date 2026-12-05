@@ -1,0 +1,25 @@
+{
+  "name": "etsy-to-shopify",
+  "version": "0.1.0",
+  "description": "Open-source CLI to migrate Etsy shops (listings, per-variant inventory, images, sections, reviews) to Shopify via Etsy Open API v3 and Shopify Admin GraphQL productSet, with smart color-listing grouping.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "etsy-to-shopify": "./dist/cli.js"
+  },
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "csv-parse": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}
