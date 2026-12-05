@@ -347,13 +347,12 @@ const CURATED_GROUPS = [
     extraTags: ['kimono robe', 'bridal', 'travel robe', 'faux silk'],
   },
   {
-    title: 'Blue-Green Vibrant Silky Kimono Robe',
+    title: 'Blue Paisley Silky Kimono Robe',
     handle: 'blue-green-vibrant-silky-kimono-robe',
     collection: 'Kimono Robes',
     productType: 'Kimono Robes',
     primaryId: 4610057944,
-    cloneIds: [1100312029],
-    compareFromId: 1100312029,
+    cloneIds: [],
     extraTags: ['kimono robe', 'bridal', 'travel robe', 'faux silk'],
   },
 ];
@@ -362,6 +361,7 @@ const CURATED_GROUPS = [
 const KIMONO_TITLE_OVERRIDES = {
   4610058373: 'Ruby Red Lotus Silky Kimono Robe',
   4610079150: 'Turquoise Lotus Silky Kimono Robe',
+  1100312029: 'Blue-Green Chevron Silky Kimono Robe',
   4603767241: 'Pink Earth Tone Silky Kimono Robe',
   4603784234: 'Pink & Blue Paisley Silky Kimono Robe',
   4603779894: 'Orange Victorian Floral Kimono Robe',
