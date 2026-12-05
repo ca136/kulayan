@@ -881,7 +881,7 @@ const PRODUCT_DETAIL_QUERY = `#graphql
           height
         }
       }
-      variants(first: 50) {
+      variants(first: 100) {
         nodes {
           id
           title
@@ -957,11 +957,22 @@ const RELATED_PRODUCTS_QUERY = `#graphql
             name
           }
         }
-        variants(first: 2) {
+        variants(first: 60) {
           nodes {
             id
             title
             availableForSale
+            image {
+              id
+              url
+              altText
+              width
+              height
+            }
+            selectedOptions {
+              name
+              value
+            }
           }
         }
       }

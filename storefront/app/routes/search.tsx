@@ -135,6 +135,24 @@ const SEARCH_PRODUCTS_QUERY = `#graphql
               name
             }
           }
+          variants(first: 60) {
+            nodes {
+              id
+              title
+              availableForSale
+              image {
+                id
+                url
+                altText
+                width
+                height
+              }
+              selectedOptions {
+                name
+                value
+              }
+            }
+          }
         }
       }
     }

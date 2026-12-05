@@ -24,8 +24,8 @@ export interface BundleTier {
 export const BRAND_CONFIG = {
   name: 'Kulayan',
   tagline:
-    'Richly hued organic bamboo essentials and silky travel kimono robes, designed in San Francisco and ethically sewn in small batches.',
-  locationNote: 'Designed in San Francisco · Small-batch made in Manila since 2009',
+    'Richly hued organic bamboo essentials and silky travel kimono robes, designed in California and ethically sewn in small batches.',
+  locationNote: 'Designed in California · Small-batch made in Manila since 2009',
   announcement:
     'Free U.S. shipping over $75 · 7,400+ orders sold · Organic bamboo & silky travel kimonos',
   freeShippingThreshold: 75,
@@ -59,7 +59,7 @@ export const BRAND_CONFIG = {
     {
       title: 'Small-Batch Since 2009',
       description:
-        'Designed in San Francisco and thoughtfully produced in Manila with 7,400+ happy orders.',
+        'Designed in California and thoughtfully produced in Manila with 7,400+ happy orders.',
     },
     {
       title: 'Free U.S. Shipping $75+',

@@ -229,11 +229,22 @@ const PRODUCT_CARD_FRAGMENT = `#graphql
         name
       }
     }
-    variants(first: 2) {
+    variants(first: 60) {
       nodes {
         id
         title
         availableForSale
+        image {
+          id
+          url
+          altText
+          width
+          height
+        }
+        selectedOptions {
+          name
+          value
+        }
       }
     }
   }

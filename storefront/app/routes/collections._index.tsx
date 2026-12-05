@@ -26,7 +26,9 @@ export async function loader({request, context}: Route.LoaderArgs) {
     cache: storefront.CacheShort(),
   });
   return {
-    collections: data.collections.nodes,
+    collections: data.collections.nodes.filter(
+      (c: any) => c.handle !== 'frontpage',
+    ),
     origin: new URL(request.url).origin,
     canonicalUrl: getCanonicalUrl(request.url),
   };
@@ -57,36 +59,42 @@ export default function CollectionsIndexPage() {
       </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {collections.map((collection: any, idx: number) => (
-          <Link
-            key={collection.id}
-            to={`/collections/${collection.handle}`}
-            prefetch="intent"
-            className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-linen"
-          >
-            {collection.image ? (
-              <Image
-                data={collection.image}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                loading={idx < 3 ? 'eager' : 'lazy'}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="h-full w-full bg-linen" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6">
-              <h2 className="font-serif text-2xl font-semibold text-surface">
-                {collection.title}
-              </h2>
-              {collection.description && (
-                <p className="mt-1 line-clamp-2 text-xs text-canvas/85">
-                  {collection.description}
-                </p>
+        {collections.map((collection: any, idx: number) => {
+          const coverImage =
+            collection.image ??
+            collection.products?.nodes?.[0]?.featuredImage ??
+            null;
+          return (
+            <Link
+              key={collection.id}
+              to={`/collections/${collection.handle}`}
+              prefetch="intent"
+              className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-linen"
+            >
+              {coverImage ? (
+                <Image
+                  data={coverImage}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="h-full w-full bg-linen" />
               )}
-            </div>
-          </Link>
-        ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6">
+                <h2 className="font-serif text-2xl font-semibold text-surface">
+                  {collection.title}
+                </h2>
+                {collection.description && (
+                  <p className="mt-1 line-clamp-2 text-xs text-canvas/85">
+                    {collection.description}
+                  </p>
+                )}
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </div>
   );
@@ -107,6 +115,17 @@ const ALL_COLLECTIONS_QUERY = `#graphql
           altText
           width
           height
+        }
+        products(first: 1) {
+          nodes {
+            featuredImage {
+              id
+              url
+              altText
+              width
+              height
+            }
+          }
         }
       }
     }

@@ -35,7 +35,9 @@ export async function loader({request, context}: Route.LoaderArgs) {
     }),
   ]);
 
-  const collections = collectionsData.collections.nodes;
+  const collections = collectionsData.collections.nodes
+    .filter((c: any) => c.handle !== 'frontpage')
+    .slice(0, 4);
   const products = productsData.products.nodes as ProductCardData[];
   const heroImageUrl =
     collections.find((c: any) => c.image)?.image?.url ??
@@ -258,32 +260,38 @@ export default function HomePage() {
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {collections.map((collection: any) => (
-              <Link
-                key={collection.id}
-                to={`/collections/${collection.handle}`}
-                prefetch="intent"
-                className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-linen"
-              >
-                {collection.image && (
-                  <Image
-                    data={collection.image}
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/15 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="font-serif text-2xl font-semibold text-surface">
-                    {collection.title}
-                  </h3>
-                  <span className="mt-1 inline-block text-xs font-medium text-canvas/90">
-                    Explore →
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {collections.map((collection: any) => {
+              const coverImage =
+                collection.image ??
+                collection.products?.nodes?.[0]?.featuredImage ??
+                null;
+              return (
+                <Link
+                  key={collection.id}
+                  to={`/collections/${collection.handle}`}
+                  prefetch="intent"
+                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-linen"
+                >
+                  {coverImage && (
+                    <Image
+                      data={coverImage}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <h3 className="font-serif text-2xl font-semibold text-surface">
+                      {collection.title}
+                    </h3>
+                    <span className="mt-1 inline-block text-xs font-medium text-canvas/90">
+                      Explore →
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
@@ -362,7 +370,7 @@ export default function HomePage() {
 const HOME_COLLECTIONS_QUERY = `#graphql
   query HomeCollections($country: CountryCode, $language: LanguageCode)
     @inContext(country: $country, language: $language) {
-    collections(first: 4, sortKey: UPDATED_AT, reverse: true) {
+    collections(first: 6, sortKey: UPDATED_AT, reverse: true) {
       nodes {
         id
         title
@@ -373,6 +381,17 @@ const HOME_COLLECTIONS_QUERY = `#graphql
           altText
           width
           height
+        }
+        products(first: 1) {
+          nodes {
+            featuredImage {
+              id
+              url
+              altText
+              width
+              height
+            }
+          }
         }
       }
     }
@@ -423,11 +442,22 @@ const HOME_PRODUCTS_QUERY = `#graphql
             name
           }
         }
-        variants(first: 2) {
+        variants(first: 60) {
           nodes {
             id
             title
             availableForSale
+            image {
+              id
+              url
+              altText
+              width
+              height
+            }
+            selectedOptions {
+              name
+              value
+            }
           }
         }
       }
