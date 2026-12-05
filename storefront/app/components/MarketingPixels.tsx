@@ -11,10 +11,62 @@ declare global {
 }
 
 /**
- * Lightweight, zero-overhead ad analytics bridge for paid traffic.
+ * Strips Shopify GID prefix (`gid://shopify/Product/123` -> `123`) so Meta
+ * Dynamic Product Ads & Google Merchant feeds match catalog IDs cleanly.
+ */
+function toNumericShopifyId(gid?: string | null): string {
+  if (!gid) return '';
+  const parts = gid.split('/');
+  return parts[parts.length - 1] || gid;
+}
+
+/**
+ * Loads third-party tracking scripts after browser idle or first user
+ * interaction (whichever happens first) so mobile LCP/TBT stay unaffected,
+ * while queued `fbq` / `dataLayer` events from initial load flush immediately.
+ */
+function scheduleIdleScriptLoad(loadFn: () => void) {
+  let loaded = false;
+  const trigger = () => {
+    if (loaded) return;
+    loaded = true;
+    cleanup();
+    loadFn();
+  };
+
+  const events: Array<keyof WindowEventMap> = [
+    'pointerdown',
+    'keydown',
+    'scroll',
+  ];
+  const cleanup = () => {
+    for (const evt of events) {
+      window.removeEventListener(evt, trigger);
+    }
+  };
+
+  for (const evt of events) {
+    window.addEventListener(evt, trigger, {once: true, passive: true});
+  }
+
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(trigger, {timeout: 2500});
+  } else {
+    globalThis.setTimeout(trigger, 2000);
+  }
+
+  return cleanup;
+}
+
+/**
+ * Lightweight, idle-deferred ad analytics bridge for paid traffic.
  * Subscribes to Hydrogen's native Analytics.Provider events and forwards
- * PageView, ViewContent, and AddToCart to Meta Pixel and/or GA4 ONLY when
- * PUBLIC_META_PIXEL_ID or PUBLIC_GA4_MEASUREMENT_ID are configured.
+ * PageView, ViewContent, AddToCart, and ViewCart to Meta Pixel and/or GA4
+ * ONLY when PUBLIC_META_PIXEL_ID or PUBLIC_GA4_MEASUREMENT_ID are configured.
+ *
+ * Checkout & Purchase attribution + server-side Conversions API (CAPI) are
+ * handled natively by Shopify's official Facebook & Instagram and Google &
+ * YouTube channels (zero extra JS on storefront).
  */
 export function MarketingPixels({
   metaPixelId,
@@ -32,7 +84,7 @@ export function MarketingPixels({
       return;
     }
 
-    // Load Meta Pixel asynchronously if configured
+    // 1. Initialize queues synchronously so zero early events are ever dropped
     if (metaPixelId && typeof window !== 'undefined' && !window.fbq) {
       const fbqFn = function (...args: unknown[]) {
         if ((fbqFn as any).callMethod) {
@@ -46,30 +98,42 @@ export function MarketingPixels({
       (fbqFn as any).version = '2.0';
       window.fbq = fbqFn;
       window._fbq = fbqFn;
-
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-      document.head.appendChild(script);
-
       window.fbq('init', metaPixelId);
     }
 
-    // Load GA4 gtag asynchronously if configured
     if (ga4MeasurementId && typeof window !== 'undefined' && !window.gtag) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function (...args: unknown[]) {
         window.dataLayer?.push(args);
       };
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4MeasurementId)}`;
-      document.head.appendChild(script);
-
       window.gtag('js', new Date());
       window.gtag('config', ga4MeasurementId, {send_page_view: false});
     }
 
+    // 2. Defer actual network script injection until idle or first interaction
+    const cancelSchedule = scheduleIdleScriptLoad(() => {
+      if (
+        metaPixelId &&
+        !document.querySelector('script[src*="connect.facebook.net"]')
+      ) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+        document.head.appendChild(script);
+      }
+
+      if (
+        ga4MeasurementId &&
+        !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')
+      ) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4MeasurementId)}`;
+        document.head.appendChild(script);
+      }
+    });
+
+    // 3. Subscribe to Hydrogen Analytics events
     subscribe('page_viewed', (data) => {
       if (metaPixelId && window.fbq) {
         window.fbq('track', 'PageView');
@@ -82,12 +146,13 @@ export function MarketingPixels({
     subscribe('product_viewed', (data) => {
       const first = data.products?.[0];
       if (!first) return;
+      const numericId = toNumericShopifyId(first.id);
       const value = Number.parseFloat(first.price || '0');
       if (metaPixelId && window.fbq) {
         window.fbq('track', 'ViewContent', {
-          content_ids: [first.id],
+          content_ids: [numericId],
           content_name: first.title,
-          content_type: 'product',
+          content_type: 'product_group',
           value,
           currency: 'USD',
         });
@@ -96,30 +161,80 @@ export function MarketingPixels({
         window.gtag('event', 'view_item', {
           currency: 'USD',
           value,
-          items: [{item_id: first.id, item_name: first.title, price: value}],
+          items: [
+            {
+              item_id: numericId,
+              item_name: first.title,
+              item_variant: first.variantTitle,
+              price: value,
+              quantity: 1,
+            },
+          ],
         });
       }
     });
 
     subscribe('product_added_to_cart', (data) => {
+      const currency = data.cart?.cost?.totalAmount?.currencyCode || 'USD';
+      const lines = data.cart?.lines?.nodes ?? [];
+      const latestLine = lines[0];
       const value = Number.parseFloat(
-        data.cart?.cost?.totalAmount?.amount || '0',
+        latestLine?.cost?.totalAmount?.amount ||
+          data.cart?.cost?.totalAmount?.amount ||
+          '0',
       );
+      const numericId = toNumericShopifyId(
+        latestLine?.merchandise?.product?.id || latestLine?.merchandise?.id,
+      );
+
       if (metaPixelId && window.fbq) {
         window.fbq('track', 'AddToCart', {
+          ...(numericId ? {content_ids: [numericId]} : {}),
+          ...(latestLine?.merchandise?.product?.title
+            ? {content_name: latestLine.merchandise.product.title}
+            : {}),
+          content_type: 'product_group',
           value,
-          currency: data.cart?.cost?.totalAmount?.currencyCode || 'USD',
+          currency,
         });
       }
       if (ga4MeasurementId && window.gtag) {
         window.gtag('event', 'add_to_cart', {
+          currency,
           value,
-          currency: data.cart?.cost?.totalAmount?.currencyCode || 'USD',
+          items: latestLine
+            ? [
+                {
+                  item_id: numericId,
+                  item_name: latestLine.merchandise?.product?.title,
+                  item_variant: latestLine.merchandise?.title,
+                  price: value,
+                  quantity: latestLine.quantity || 1,
+                },
+              ]
+            : [],
         });
       }
     });
 
+    subscribe('cart_viewed', (data) => {
+      if (!ga4MeasurementId || !window.gtag) return;
+      const currency = data.cart?.cost?.totalAmount?.currencyCode || 'USD';
+      const value = Number.parseFloat(
+        data.cart?.cost?.totalAmount?.amount || '0',
+      );
+      const items = (data.cart?.lines?.nodes ?? []).map((line) => ({
+        item_id: toNumericShopifyId(line.merchandise?.product?.id),
+        item_name: line.merchandise?.product?.title,
+        item_variant: line.merchandise?.title,
+        price: Number.parseFloat(line.cost?.totalAmount?.amount || '0'),
+        quantity: line.quantity || 1,
+      }));
+      window.gtag('event', 'view_cart', {currency, value, items});
+    });
+
     ready();
+    return cancelSchedule;
   }, [metaPixelId, ga4MeasurementId, subscribe, ready]);
 
   return null;

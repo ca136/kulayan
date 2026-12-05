@@ -21,11 +21,17 @@ export default async function handleRequest(
     extraConnectSrc.push('https://www.facebook.com', 'https://connect.facebook.net');
   }
   if (context.env.PUBLIC_GA4_MEASUREMENT_ID) {
-    extraScriptSrc.push('https://www.googletagmanager.com');
+    extraScriptSrc.push(
+      'https://www.googletagmanager.com',
+      'https://googleads.g.doubleclick.net',
+    );
     extraConnectSrc.push(
       'https://www.google-analytics.com',
       'https://*.google-analytics.com',
+      'https://*.analytics.google.com',
       'https://www.googletagmanager.com',
+      'https://stats.g.doubleclick.net',
+      'https://www.google.com',
     );
   }
 
