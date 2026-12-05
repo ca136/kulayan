@@ -77,7 +77,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         highlights: [
           'Ivory bride piece + 4 bridesmaid shades',
           'Each piece individually folded in gift-ready wrap',
-          'Easy size swaps up to 30 days before the wedding',
+          'Easy size exchanges within 14 days on unworn regular apparel',
         ],
       },
       {
@@ -127,7 +127,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
       {
         question: 'What if a bridesmaid needs a different size?',
         answer:
-          'We offer hassle-free 30-day exchanges on unworn pieces so everyone feels completely comfortable on the big day.',
+          'We offer easy 14-day returns and exchanges on unworn regular apparel—contact us within 7 days of delivery. Discounted kimono robes are final sale.',
       },
     ],
   },
@@ -175,7 +175,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         highlights: [
           'Our highest-converting everyday pack',
           'Qualifies for free U.S. shipping',
-          '30-day fit guarantee',
+          '14-day returns & exchanges on unworn apparel',
         ],
       },
       {

@@ -338,7 +338,7 @@ export default function HomePage() {
       {/* FAQ Accordion (Native <details> / <summary>) */}
       <section
         aria-labelledby="home-faq-heading"
-        className="cv-auto mx-auto max-w-3xl px-4 pt-20 sm:px-6 lg:px-8"
+        className="mx-auto max-w-3xl px-4 pt-20 sm:px-6 lg:px-8"
       >
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">

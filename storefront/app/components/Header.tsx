@@ -133,7 +133,7 @@ function CartBadge({count}: {count: number | null}) {
           url: window.location.href || '',
         } as CartViewPayload);
       }}
-      aria-label={`Open shopping bag, ${count ?? 0} items`}
+      aria-label={`Bag, ${count ?? 0} ${count === 1 ? 'item' : 'items'}`}
       className="relative inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-sm font-medium text-ink transition hover:border-ink"
     >
       <svg

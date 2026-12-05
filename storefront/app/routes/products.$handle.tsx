@@ -308,7 +308,7 @@ function ProductDetailContent({
               applicableCountry: 'US',
               returnPolicyCategory:
                 'https://schema.org/MerchantReturnFiniteReturnWindow',
-              merchantReturnDays: 30,
+              merchantReturnDays: 14,
             },
             shippingDetails: {
               '@type': 'OfferShippingDetails',
@@ -454,12 +454,12 @@ function ProductDetailContent({
               <div className="mt-4 flex items-baseline gap-3">
                 <span className="text-2xl font-semibold text-ink">
                   {selectedVariant && (
-                    <Money data={selectedVariant.price as any} />
+                    <Money as="span" data={selectedVariant.price as any} />
                   )}
                 </span>
                 {isOnSale && compareAt && (
                   <span className="text-base text-ink-muted line-through">
-                    <Money data={compareAt as any} />
+                    <Money as="span" data={compareAt as any} />
                   </span>
                 )}
                 {isLowStock && (
@@ -688,9 +688,11 @@ function ProductDetailContent({
                 </CartForm>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-ink-muted">
-                  <span>✓ Free Shipping $75+</span>
+                  <span>
+                    ✓ Free Shipping ${BRAND_CONFIG.freeShippingThreshold}+
+                  </span>
                   <span>✓ Ships in 1–2 Days</span>
-                  <span>✓ 30-Day Exchanges</span>
+                  <span>✓ {returnLabel}</span>
                 </div>
               </div>
 
@@ -813,7 +815,7 @@ function ProductDetailContent({
               {product.title}
             </p>
             <p className="text-xs font-medium text-ink-muted">
-              <Money data={selectedVariant.price as any} />
+              <Money as="span" data={selectedVariant.price as any} />
             </p>
           </div>
           <CartForm

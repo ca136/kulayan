@@ -1,5 +1,30 @@
 @import 'tailwindcss';
 
+/* Self-hosted Latin variable fonts — eliminates render-blocking Google Fonts CSS */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/lora-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/lora-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-normal.woff2') format('woff2');
+}
+
 /**
  * Semantic Design Tokens (Tailwind v4 CSS-first @theme)
  * Re-skin the open-source template by editing the palette & typography below.

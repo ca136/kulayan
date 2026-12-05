@@ -460,7 +460,7 @@ function QuickBundleCard({product}: {product: BundleProduct}) {
           </Link>
           {selectedVariant && (
             <p className="mt-1 text-sm font-medium text-ink-muted">
-              <Money data={selectedVariant.price as any} />
+              <Money as="span" data={selectedVariant.price as any} />
             </p>
           )}
         </div>

@@ -35,16 +35,20 @@ export const shouldRevalidate: ShouldRevalidateFunction = ({
 export function links() {
   return [
     {rel: 'preconnect', href: 'https://cdn.shopify.com'},
-    {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
-    {
-      rel: 'preconnect',
-      href: 'https://fonts.gstatic.com',
-      crossOrigin: 'anonymous' as const,
-    },
     {rel: 'dns-prefetch', href: 'https://shop.app'},
     {
-      rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+      rel: 'preload',
+      href: '/fonts/lora-normal.woff2',
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous' as const,
+    },
+    {
+      rel: 'preload',
+      href: '/fonts/plus-jakarta-sans-normal.woff2',
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous' as const,
     },
     {rel: 'alternate', type: 'text/plain', title: 'LLMs.txt', href: '/llms.txt'},
     {rel: 'icon', type: 'image/svg+xml', href: favicon},

@@ -27,8 +27,8 @@ export const BRAND_CONFIG = {
     'Richly hued organic bamboo essentials and silky travel kimono robes, designed in California and ethically sewn in small batches.',
   locationNote: 'Designed in California · Small-batch made in Manila since 2009',
   announcement:
-    'Free U.S. shipping over $75 · 7,400+ orders sold · Organic bamboo & silky travel kimonos',
-  freeShippingThreshold: 75,
+    'Free U.S. shipping over $70 · 7,400+ orders sold · Organic bamboo & silky travel kimonos',
+  freeShippingThreshold: 70,
   currencySymbol: '$',
   ratingSummary: {
     score: '4.8',
@@ -62,7 +62,7 @@ export const BRAND_CONFIG = {
         'Designed in California and thoughtfully produced in Manila with 7,400+ happy orders.',
     },
     {
-      title: 'Free U.S. Shipping $75+',
+      title: 'Free U.S. Shipping $70+',
       description:
         'In-stock pieces ship quickly from California directly to your door.',
     },

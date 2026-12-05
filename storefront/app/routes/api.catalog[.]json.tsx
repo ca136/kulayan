@@ -30,7 +30,7 @@ export async function loader({request, context}: Route.LoaderArgs) {
         dispatchWindow: '1-2 business days from California',
       },
       returns: {
-        windowDays: 30,
+        windowDays: 14,
         policyUrl: `${origin}/policies/refund-policy`,
       },
       bundleTiers: BRAND_CONFIG.bundleTiers,
@@ -131,7 +131,7 @@ const CATALOG_FEED_QUERY = `#graphql
             name
           }
         }
-        variants(first: 50) {
+        variants(first: 100) {
           nodes {
             id
             title

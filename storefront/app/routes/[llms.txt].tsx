@@ -29,7 +29,7 @@ export async function loader({request, context}: Route.LoaderArgs) {
     `- **Materials**: Organic bamboo, certified organic cotton, and gentle four-way stretch spandex.`,
     `- **Production**: Ethically small-batch cut and sewn in Manila; in-stock orders ship within 1–2 business days from California.`,
     `- **Shipping**: Free U.S. shipping on orders over $${BRAND_CONFIG.freeShippingThreshold}.`,
-    `- **Returns & Exchanges**: 30-day fit guarantee and easy exchanges on unworn items.`,
+    `- **Returns & Exchanges**: 14-day returns and exchanges on unworn regular apparel (contact within 7 days of delivery; intimates and discounted kimonos final sale).`,
     `- **Bundle Pricing**: ${BRAND_CONFIG.bundleTiers.map((t) => t.label).join(' | ')}.`,
     '',
     '## Primary Storefront Pages',

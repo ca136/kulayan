@@ -266,7 +266,7 @@ export function ProductCard({
 
           {swatches.length > 0 && (
             <div
-              className="mt-2 flex flex-wrap items-center gap-1.5"
+              className="-mx-1.5 mt-1.5 flex flex-wrap items-center gap-0.5"
               role="group"
               aria-label="Available colors"
             >
@@ -284,17 +284,21 @@ export function ProductCard({
                         prev === swatch.key ? null : swatch.key,
                       )
                     }
-                    className={`h-4 w-4 cursor-pointer rounded-full border border-ink/25 transition hover:scale-110 ${
-                      isSelected ? 'ring-2 ring-ink ring-offset-1' : ''
-                    }`}
-                    style={{backgroundColor: swatch.hex}}
-                  />
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition hover:scale-110"
+                  >
+                    <span
+                      className={`h-4 w-4 rounded-full border border-ink/25 ${
+                        isSelected ? 'ring-2 ring-ink ring-offset-1' : ''
+                      }`}
+                      style={{backgroundColor: swatch.hex}}
+                    />
+                  </button>
                 );
               })}
               {swatches.length > 8 && (
                 <Link
                   to={`/products/${product.handle}`}
-                  className="text-[11px] font-medium text-ink-muted hover:text-ink"
+                  className="px-1.5 text-[11px] font-medium text-ink-muted hover:text-ink"
                 >
                   +{swatches.length - 8}
                 </Link>
@@ -305,11 +309,11 @@ export function ProductCard({
 
         <div className="mt-1 flex items-baseline gap-2 text-sm">
           <span className="font-semibold text-ink">
-            <Money data={minPrice as any} />
+            <Money as="span" data={minPrice as any} />
           </span>
           {isOnSale && compareAt && (
             <span className="text-xs text-ink-muted line-through">
-              <Money data={compareAt as any} />
+              <Money as="span" data={compareAt as any} />
             </span>
           )}
         </div>

@@ -184,7 +184,9 @@ export function CartDrawerContent({
                     )}
                   </div>
                   <div className="shrink-0 text-sm font-semibold text-ink">
-                    {cost?.totalAmount && <Money data={cost.totalAmount} />}
+                    {cost?.totalAmount && (
+                      <Money as="span" data={cost.totalAmount} />
+                    )}
                   </div>
                 </div>
 
@@ -324,7 +326,7 @@ export function CartDrawerContent({
           <span className="text-ink-muted">Subtotal</span>
           <span className="text-base font-semibold text-ink">
             {cart?.cost?.subtotalAmount ? (
-              <Money data={cart.cost.subtotalAmount} />
+              <Money as="span" data={cart.cost.subtotalAmount} />
             ) : (
               '—'
             )}
@@ -344,7 +346,8 @@ export function CartDrawerContent({
         )}
 
         <p className="mt-3 text-center text-[11px] tracking-wide text-ink-muted">
-          Shop Pay · Apple Pay · All Major Cards · 30-Day Exchanges
+          Shop Pay · Apple Pay · All Major Cards · Free U.S. Shipping $
+          {BRAND_CONFIG.freeShippingThreshold}+
         </p>
       </div>
     </div>
