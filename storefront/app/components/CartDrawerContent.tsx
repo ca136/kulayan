@@ -174,6 +174,14 @@ export function CartDrawerContent({
                         .map((opt) => opt.value)
                         .join(' · ')}
                     </p>
+                    {line.attributes?.length > 0 && (
+                      <p className="mt-1 text-[11px] text-accent">
+                        {line.attributes
+                          .filter((a) => a.value)
+                          .map((a) => `${a.key}: ${a.value}`)
+                          .join(' · ')}
+                      </p>
+                    )}
                   </div>
                   <div className="shrink-0 text-sm font-semibold text-ink">
                     {cost?.totalAmount && <Money data={cost.totalAmount} />}

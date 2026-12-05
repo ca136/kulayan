@@ -85,7 +85,7 @@ export function ProductCard({
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-linen">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface ring-1 ring-border/75">
         <Link
           to={`/products/${product.handle}`}
           prefetch="intent"

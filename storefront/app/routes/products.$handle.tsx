@@ -104,6 +104,7 @@ function ProductDetailContent({
   const {open} = useAside();
   const [searchParams, setSearchParams] = useSearchParams();
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [colorPreference, setColorPreference] = useState('');
 
   const ratingSummary = getShopRatingSummary();
   const productReviews = getReviewsForProduct(product.handle);
@@ -241,12 +242,25 @@ function ProductDetailContent({
   );
 
   const isKimono = /kimono|robe/i.test(product.productType || product.title);
+  const isUndies = /undies|boybrief|thong|panties|underwear/i.test(
+    `${product.productType || ''} ${product.title}`,
+  );
+  const hasPackOption = (
+    product.options as Array<{name: string}>
+  ).some((o) => /pack|quantity/i.test(o.name));
+
   const fabricLabel = isKimono
     ? 'Silky Travel Faux Silk'
-    : 'Organic Bamboo & Cotton';
+    : '67% Bamboo · 28% Org. Cotton';
+  const returnLabel =
+    isKimono || isUndies ? 'Final Sale (Hygiene / Promo)' : '14-Day Returns & Exchanges';
   const careText = isKimono
-    ? 'Lightweight, wrinkle-free faux silk that packs effortlessly for travel and bridal mornings. Machine wash cold on gentle cycle and hang dry.'
-    : 'Breathable small-batch organic bamboo & certified organic cotton blend with gentle stretch. Machine wash cold on gentle cycle and hang or lay flat to dry.';
+    ? 'Lightweight, wrinkle-free faux silk that packs effortlessly for travel and bridal mornings. Wash cold with like colors before first wear and hang dry.'
+    : 'Our signature 67% bamboo, 28% certified organic cotton, and 5% spandex jersey knit. Machine wash cold on gentle cycle and lay flat or hang dry.';
+  const shippingPolicyText =
+    isKimono || isUndies
+      ? `In-stock pieces ship quickly from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. ${isUndies ? 'For hygiene reasons, intimate items are non-refundable.' : 'Discounted kimono robes are final sale.'}`
+      : `In-stock pieces ship quickly from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. Returns and exchanges are accepted on unworn items — contact us within 7 days of delivery and ship back within 14 days.`;
 
   // Rich Product JSON-LD (Google Merchant / Shopping + AI Shopping Agents)
   const prices = variants.map((v) => Number.parseFloat(v.price.amount));
@@ -373,7 +387,7 @@ function ProductDetailContent({
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: High-Speed Editorial Gallery */}
           <div className="lg:col-span-7">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl bg-linen">
+            <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface ring-1 ring-border/75">
               {displayedImage ? (
                 <Image
                   data={displayedImage}
@@ -602,6 +616,29 @@ function ProductDetailContent({
                 })}
               </div>
 
+              {/* Color Preference Note for Multi-Pack Undies */}
+              {(isUndies || hasPackOption) && (
+                <div className="mt-6">
+                  <label
+                    htmlFor="color-preference-note"
+                    className="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted"
+                  >
+                    Color Preference{' '}
+                    <span className="font-normal normal-case tracking-normal">
+                      (optional)
+                    </span>
+                  </label>
+                  <input
+                    id="color-preference-note"
+                    type="text"
+                    value={colorPreference}
+                    onChange={(e) => setColorPreference(e.target.value)}
+                    placeholder="e.g., Blackberry, Earth Red, Black — or leave blank for studio assortment"
+                    className="mt-2 w-full rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
+                  />
+                </div>
+              )}
+
               {/* Primary Add to Bag Form */}
               <div className="mt-8">
                 <CartForm
@@ -609,7 +646,22 @@ function ProductDetailContent({
                   action={CartForm.ACTIONS.LinesAdd}
                   inputs={{
                     lines: selectedVariant
-                      ? [{merchandiseId: selectedVariant.id, quantity: 1}]
+                      ? [
+                          {
+                            merchandiseId: selectedVariant.id,
+                            quantity: 1,
+                            ...(colorPreference.trim()
+                              ? {
+                                  attributes: [
+                                    {
+                                      key: 'Color Preference',
+                                      value: colorPreference.trim(),
+                                    },
+                                  ],
+                                }
+                              : {}),
+                          },
+                        ]
                       : [],
                   }}
                 >
@@ -661,10 +713,8 @@ function ProductDetailContent({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-muted">Exchanges</dt>
-                  <dd className="mt-0.5 font-medium text-ink">
-                    30-Day Fit Guarantee
-                  </dd>
+                  <dt className="text-ink-muted">Policy</dt>
+                  <dd className="mt-0.5 font-medium text-ink">{returnLabel}</dd>
                 </div>
               </dl>
 
@@ -688,12 +738,9 @@ function ProductDetailContent({
                   </div>
                 </details>
                 <details>
-                  <summary>Shipping &amp; Exchanges</summary>
+                  <summary>Shipping &amp; Returns</summary>
                   <div className="pb-5 pl-5 text-sm leading-relaxed text-ink-muted">
-                    In-stock pieces ship within 1–2 business days from our
-                    California studio. Complimentary U.S. shipping over $
-                    {BRAND_CONFIG.freeShippingThreshold} and easy 30-day
-                    exchanges.
+                    {shippingPolicyText}
                   </div>
                 </details>
               </div>

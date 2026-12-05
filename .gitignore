@@ -6,6 +6,7 @@ node_modules/
 dist/
 build/
 .react-router/
+*.tsbuildinfo
 
 # Secrets & local config
 .env
@@ -13,8 +14,8 @@ build/
 .env.*.local
 .etsy-tokens.json
 
-# Generated migration data (contains shop snapshots & plans; commit selectively if desired)
-data/
+# Generated migration data (root workspace snapshots/plans only; keep storefront/app/data/)
+/data/
 
 # OS & editor
 .DS_Store

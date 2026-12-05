@@ -21,6 +21,11 @@ export function Header({cart}: HeaderProps) {
 
   return (
     <div className="sticky top-0 z-30">
+      {/* Subtle Jewel-Tone Signature Bar inspired by Kulayan's official banner */}
+      <div
+        aria-hidden="true"
+        className="h-1 w-full bg-gradient-to-r from-[#2d8b96] via-[#7a3b5e] via-[#a93769] to-[#cf6435]"
+      />
       {/* Compact Conversion Announcement Bar */}
       <div className="bg-ink px-4 py-2 text-center text-xs font-medium tracking-wide text-canvas">
         <span>{BRAND_CONFIG.announcement}</span>
@@ -53,7 +58,7 @@ export function Header({cart}: HeaderProps) {
             <NavLink
               to="/"
               prefetch="intent"
-              className="font-serif text-2xl font-semibold tracking-[0.06em] text-ink uppercase sm:text-[1.7rem]"
+              className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2rem]"
             >
               {BRAND_CONFIG.name}
             </NavLink>
@@ -66,7 +71,7 @@ export function Header({cart}: HeaderProps) {
                 <NavLink
                   key={item.to}
                   to={item.to}
-                  end={item.to === '/collections'}
+                  end
                   prefetch="intent"
                   className={({isActive}) =>
                     `text-sm font-medium transition ${

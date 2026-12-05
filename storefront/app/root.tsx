@@ -44,7 +44,7 @@ export function links() {
     {rel: 'dns-prefetch', href: 'https://shop.app'},
     {
       rel: 'stylesheet',
-      href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+      href: 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;0,6..96,700;1,6..96,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
     },
     {rel: 'alternate', type: 'text/plain', title: 'LLMs.txt', href: '/llms.txt'},
     {rel: 'icon', type: 'image/svg+xml', href: favicon},

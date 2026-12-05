@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable no-console */
 /**
  * Local LAN preview server for the built Hydrogen Oxygen bundle (`dist/server/index.js`).
  * Runs on standard Node.js `http` + `fetch`, making it easy to preview on phones/tablets
@@ -235,3 +236,4 @@ server.listen(PORT, HOST, () => {
   }
   console.log('');
 });
+/* eslint-enable no-console */

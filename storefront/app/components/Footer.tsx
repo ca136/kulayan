@@ -10,15 +10,25 @@ interface FooterProps {
 
 export function Footer(_props: FooterProps) {
   return (
-    <footer className="mt-24 border-t border-border bg-ink text-canvas">
+    <footer className="cv-auto mt-24 border-t border-border bg-ink text-canvas">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-12 lg:px-8">
         <div className="md:col-span-5">
-          <Link
-            to="/"
-            className="font-serif text-3xl font-semibold tracking-[0.06em] uppercase text-surface"
-          >
-            {BRAND_CONFIG.name}
-          </Link>
+          <div className="flex items-center gap-3.5">
+            <img
+              src="/kulayan-mark.jpg"
+              alt=""
+              width={44}
+              height={44}
+              loading="lazy"
+              className="h-11 w-11 rounded-full bg-surface object-cover p-0.5"
+            />
+            <Link
+              to="/"
+              className="font-serif text-3xl font-semibold tracking-tight text-surface"
+            >
+              {BRAND_CONFIG.name}
+            </Link>
+          </div>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-canvas/75">
             {BRAND_CONFIG.tagline}
           </p>
@@ -29,27 +39,47 @@ export function Footer(_props: FooterProps) {
 
         <div className="md:col-span-3">
           <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-canvas/60">
-            Shop
+            Collections
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-canvas/85">
             <li>
-              <Link to="/collections/all" className="transition hover:text-surface">
-                Shop All Essentials
+              <Link
+                to="/collections/kimono-robes"
+                className="transition hover:text-surface"
+              >
+                Kimono Robes
               </Link>
             </li>
             <li>
-              <Link to="/collections" className="transition hover:text-surface">
-                Browse Collections
+              <Link
+                to="/collections/organic-tops-and-wraps"
+                className="transition hover:text-surface"
+              >
+                Organic Tops &amp; Wraps
               </Link>
             </li>
             <li>
-              <Link to="/l/bridal-party" className="transition hover:text-surface">
+              <Link
+                to="/collections/organic-undies"
+                className="transition hover:text-surface"
+              >
+                Organic Undies
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/collections/skirts-leggings-and-bridal"
+                className="transition hover:text-surface"
+              >
+                Skirts, Leggings &amp; Bridal
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/l/bridal-party"
+                className="transition hover:text-surface"
+              >
                 Bridal Party Packages
-              </Link>
-            </li>
-            <li>
-              <Link to="/l/essentials-bundle" className="transition hover:text-surface">
-                Build a Bundle
               </Link>
             </li>
           </ul>
@@ -57,20 +87,26 @@ export function Footer(_props: FooterProps) {
 
         <div className="md:col-span-4">
           <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-canvas/60">
-            Care &amp; Promise
+            Craft &amp; Policies
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-canvas/85">
-            <li>Free U.S. shipping on orders over ${BRAND_CONFIG.freeShippingThreshold}</li>
-            <li>Small-batch organic bamboo &amp; cotton</li>
-            <li>30-day fit guarantee &amp; easy exchanges</li>
-            <li>Plastic-free, recyclable studio packaging</li>
+            <li>
+              Free U.S. shipping on orders over $
+              {BRAND_CONFIG.freeShippingThreshold}
+            </li>
+            <li>67% Bamboo · 28% Organic Cotton · 5% Spandex essentials</li>
+            <li>Machine-washable, suitcase-friendly silky kimono robes</li>
+            <li>14-day returns on regular apparel (intimates &amp; kimonos final sale)</li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-canvas/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-canvas/55 sm:flex-row sm:px-6 lg:px-8">
-          <p>© {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {BRAND_CONFIG.name}. All rights
+            reserved.
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link to="/policies/privacy-policy" className="hover:text-surface">
               Privacy

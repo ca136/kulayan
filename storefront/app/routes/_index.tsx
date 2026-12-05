@@ -76,12 +76,13 @@ export default function HomePage() {
             </div>
 
             <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.06] text-ink sm:text-6xl">
-              Breathable organic essentials made to live in.
+              Richly hued essentials made to live &amp; travel in.
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg">
-              {BRAND_CONFIG.tagline} Soft bamboo-cotton silhouettes cut for
-              everyday comfort, effortless travel, and bridal mornings.
+              {BRAND_CONFIG.tagline} Soft 67% bamboo organic basics and
+              machine-washable silky kimono robes built for everyday comfort,
+              effortless travel, and wedding mornings.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -122,9 +123,9 @@ export default function HomePage() {
                   Featured collection photography
                 </div>
               )}
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 rounded-2xl bg-surface/92 px-5 py-4 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
+              <div className="pointer-events-none absolute inset-x-4 bottom-4 rounded-2xl bg-surface/94 px-5 py-4 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
-                  Small-Batch Organic Jersey
+                  7,400+ Orders · Small-Batch Studio
                 </p>
                 <p className="mt-1 text-sm font-medium text-ink">
                   Mix any 3+ pieces and save 15% — or 5+ pieces for 20% off.
