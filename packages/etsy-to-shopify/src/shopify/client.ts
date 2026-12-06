@@ -505,4 +505,141 @@ export class ShopifyAdminClient {
     await this.publishResource(collectionId, publicationIds);
     return collectionId;
   }
+
+  /**
+   * Lists all Shopify variants with their SKU, available quantity, and inventoryItem ID.
+   */
+  async listVariantInventories(): Promise<
+    Array<{
+      variantId: string;
+      sku: string;
+      title: string;
+      productHandle: string;
+      productTitle: string;
+      inventoryItemId: string;
+      tracked: boolean;
+      quantity: number;
+    }>
+  > {
+    const results: Array<{
+      variantId: string;
+      sku: string;
+      title: string;
+      productHandle: string;
+      productTitle: string;
+      inventoryItemId: string;
+      tracked: boolean;
+      quantity: number;
+    }> = [];
+
+    let cursor: string | null = null;
+    while (true) {
+      const data: {
+        productVariants: {
+          pageInfo: { hasNextPage: boolean; endCursor: string | null };
+          nodes: Array<{
+            id: string;
+            sku: string | null;
+            title: string;
+            inventoryQuantity: number | null;
+            product: { handle: string; title: string };
+            inventoryItem: { id: string; tracked: boolean };
+          }>;
+        };
+      } = await this.graphql(
+        `
+        query ListVariantInventories($cursor: String) {
+          productVariants(first: 100, after: $cursor) {
+            pageInfo {
+              hasNextPage
+              endCursor
+            }
+            nodes {
+              id
+              sku
+              title
+              inventoryQuantity
+              product {
+                handle
+                title
+              }
+              inventoryItem {
+                id
+                tracked
+              }
+            }
+          }
+        }
+        `,
+        { cursor },
+      );
+
+      for (const v of data.productVariants.nodes) {
+        if (!v.sku) continue;
+        results.push({
+          variantId: v.id,
+          sku: v.sku.trim(),
+          title: v.title,
+          productHandle: v.product.handle,
+          productTitle: v.product.title,
+          inventoryItemId: v.inventoryItem.id,
+          tracked: v.inventoryItem.tracked,
+          quantity: Math.max(0, v.inventoryQuantity ?? 0),
+        });
+      }
+
+      if (!data.productVariants.pageInfo.hasNextPage) break;
+      cursor = data.productVariants.pageInfo.endCursor;
+    }
+
+    return results;
+  }
+
+  /**
+   * Sets exact available quantities for a batch of Shopify inventory items.
+   */
+  async setInventoryQuantities(
+    locationId: string,
+    updates: Array<{ inventoryItemId: string; quantity: number }>,
+  ): Promise<void> {
+    const batchSize = 50;
+    for (let i = 0; i < updates.length; i += batchSize) {
+      const chunk = updates.slice(i, i + batchSize);
+      const data = await this.graphql<{
+        inventorySetQuantities: {
+          userErrors: Array<{ field?: string[]; message: string }>;
+        };
+      }>(
+        `
+        mutation SyncInventorySet($input: InventorySetQuantitiesInput!) {
+          inventorySetQuantities(input: $input) {
+            userErrors {
+              field
+              message
+            }
+          }
+        }
+        `,
+        {
+          input: {
+            name: 'available',
+            reason: 'correction',
+            ignoreCompareQuantity: true,
+            quantities: chunk.map((u) => ({
+              inventoryItemId: u.inventoryItemId,
+              locationId,
+              quantity: Math.max(0, u.quantity),
+            })),
+          },
+        },
+      );
+
+      const errs = data.inventorySetQuantities.userErrors ?? [];
+      if (errs.length > 0) {
+        throw new Error(
+          `inventorySetQuantities failed: ${errs.map((e) => e.message).join('; ')}`,
+        );
+      }
+    }
+  }
 }

@@ -28,6 +28,7 @@ export function createPkcePair(): { verifier: string; challenge: string } {
 export async function refreshEtsyToken(
   refreshToken: string,
   clientId: string,
+  existingScope?: string,
 ): Promise<EtsyTokenCache> {
   const res = await fetch(ETSY_TOKEN_URL, {
     method: 'POST',
@@ -56,6 +57,7 @@ export async function refreshEtsyToken(
     refresh_token: data.refresh_token ?? refreshToken,
     token_type: data.token_type ?? 'Bearer',
     expires_at: data.expires_in ? Date.now() + data.expires_in * 1000 : undefined,
+    scope: existingScope,
   };
   writeEtsyTokenCache(cache);
   return cache;
@@ -77,7 +79,11 @@ export async function getValidEtsyAccessToken(): Promise<string | null> {
 
     const clientId = process.env.ETSY_API_KEYSTRING?.trim();
     if (cached.refresh_token && clientId) {
-      const refreshed = await refreshEtsyToken(cached.refresh_token, clientId);
+      const refreshed = await refreshEtsyToken(
+        cached.refresh_token,
+        clientId,
+        cached.scope,
+      );
       return refreshed.access_token;
     }
   }
@@ -102,7 +108,7 @@ export async function runEtsyPkceOAuth(options?: {
   const port = Number(parsedRedirect.port || 3456);
   const callbackPath = parsedRedirect.pathname || '/callback';
 
-  const scopes = options?.scopes ?? ['listings_r', 'shops_r'];
+  const scopes = options?.scopes ?? ['listings_r', 'listings_w', 'shops_r'];
   const { verifier, challenge } = createPkcePair();
   const state = base64UrlEncode(crypto.randomBytes(16));
 

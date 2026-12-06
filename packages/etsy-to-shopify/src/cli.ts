@@ -2,12 +2,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Command } from 'commander';
-import { loadEnv, WORKSPACE_ROOT } from './env.js';
+import { loadEnv, readEtsyTokenCache, WORKSPACE_ROOT } from './env.js';
 import { runEtsyPkceOAuth } from './etsy/oauth.js';
 import { EtsyClient } from './etsy/client.js';
 import { buildSnapshotFromEtsyCsv } from './etsy/csv.js';
 import { buildMigrationPlan } from './planner/color-grouper.js';
 import { ShopifyAdminClient } from './shopify/client.js';
+import {
+  runInventorySync,
+  type InitPolicy,
+  type SyncDirection,
+} from './sync/inventory-sync.js';
 import type {
   EtsySnapshot,
   GroupingStrategy,
@@ -20,6 +25,7 @@ const DEFAULT_DATA_DIR = path.join(WORKSPACE_ROOT, 'data');
 const DEFAULT_SNAPSHOT = path.join(DEFAULT_DATA_DIR, 'etsy-snapshot.json');
 const DEFAULT_PLAN = path.join(DEFAULT_DATA_DIR, 'migration-plan.json');
 const DEFAULT_REVIEWS = path.join(DEFAULT_DATA_DIR, 'storefront-reviews.json');
+const DEFAULT_SYNC_STATE = path.join(DEFAULT_DATA_DIR, 'inventory-sync-state.json');
 
 function ensureDir(filePath: string): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -42,7 +48,7 @@ authCmd
   .option(
     '--scopes <scopes>',
     'Space-separated Etsy OAuth scopes',
-    'listings_r shops_r',
+    'listings_r listings_w shops_r',
   )
   .action(async (opts: { scopes: string }) => {
     const scopes = opts.scopes.split(/\s+/).filter(Boolean);
@@ -311,20 +317,122 @@ program
   );
 
 program
+  .command('sync')
+  .description(
+    'Two-way inventory sync between Etsy and Shopify using linked SKUs (dry-run by default; pass --apply to write)',
+  )
+  .option('--shop <name>', 'Etsy shop name', process.env.ETSY_SHOP_NAME)
+  .option('--shop-id <id>', 'Etsy numeric shop_id', process.env.ETSY_SHOP_ID)
+  .option(
+    '--direction <dir>',
+    'Sync direction: two-way | etsy-to-shopify | shopify-to-etsy',
+    'two-way',
+  )
+  .option(
+    '--init-policy <policy>',
+    'First-run conflict tie-breaker when no baseline exists: min | etsy | shopify',
+    'min',
+  )
+  .option('--state <file>', 'Path to inventory sync baseline JSON', DEFAULT_SYNC_STATE)
+  .option('--apply', 'Apply inventory updates to Shopify and Etsy (default is dry-run)', false)
+  .action(
+    async (opts: {
+      shop?: string;
+      shopId?: string;
+      direction: SyncDirection;
+      initPolicy: InitPolicy;
+      state: string;
+      apply: boolean;
+    }) => {
+      const tokenCache = readEtsyTokenCache();
+      const hasWriteScope = Boolean(tokenCache?.scope?.split(/\s+/).includes('listings_w'));
+      if (opts.apply && opts.direction !== 'etsy-to-shopify' && !hasWriteScope) {
+        throw new Error(
+          'Etsy OAuth token is missing `listings_w` write scope. Run `pnpm migrate auth etsy` first to grant write access.',
+        );
+      }
+
+      const etsyClient = new EtsyClient();
+      const shopifyClient = new ShopifyAdminClient();
+
+      let shopId = Number(opts.shopId || process.env.ETSY_SHOP_ID);
+      if (!shopId) {
+        const shopName = opts.shop || process.env.ETSY_SHOP_NAME;
+        if (!shopName) {
+          throw new Error(
+            'Missing Etsy shop. Set ETSY_SHOP_NAME or ETSY_SHOP_ID in .env, or pass --shop <name>.',
+          );
+        }
+        const shop = await etsyClient.findShopByName(shopName);
+        shopId = shop.shop_id;
+      }
+
+      const result = await runInventorySync({
+        etsyClient,
+        shopifyClient,
+        shopId,
+        stateFilePath: opts.state,
+        direction: opts.direction,
+        initPolicy: opts.initPolicy,
+        apply: opts.apply,
+        onProgress: (msg) => console.log(`  ${msg}`),
+      });
+
+      console.log(
+        `\n${result.applied ? '[APPLIED]' : '[DRY RUN]'} Inventory Sync Summary`,
+      );
+      console.log('-----------------------------------------');
+      console.log(`Linked SKUs scanned:      ${result.totalLinkedSkus} (across ${result.uniqueEtsyListings} Etsy listings)`);
+      console.log(`SKUs with changes:        ${result.changes.length}`);
+      console.log(`Shopify variant updates:  ${result.shopifyUpdatesCount}`);
+      console.log(`Etsy inventory updates:   ${result.etsyInventoryUpdatesCount}`);
+      console.log(`Etsy 1-of-1 deactivates:  ${result.etsyDeactivationsCount}`);
+
+      if (result.changes.length > 0) {
+        console.log('\nChanges:');
+        for (const c of result.changes) {
+          const arrow =
+            c.decision.updateShopify && c.decision.updateEtsy
+              ? 'BOTH'
+              : c.decision.updateShopify
+                ? 'Etsy -> Shopify'
+                : 'Shopify -> Etsy';
+          console.log(
+            `  • [${arrow}] ${c.productHandle} (${c.variantTitle}) | Etsy:${c.etsyQty} Shopify:${c.shopifyQty} -> Target:${c.decision.targetQty} (${c.decision.reason})`,
+          );
+        }
+      } else {
+        console.log('\nAll linked Etsy & Shopify inventory quantities are in sync!');
+      }
+
+      if (!result.applied) {
+        console.log('\nRun with `--apply` to write changes and save the baseline snapshot.');
+      } else {
+        console.log(`\nSaved baseline state to ${result.stateFilePath}`);
+      }
+    },
+  );
+
+program
   .command('status')
   .description('Check local credential configuration and connection readiness')
   .action(() => {
     const check = (label: string, ok: boolean, hint: string) =>
       console.log(`  ${ok ? '[OK]  ' : '[MISS]'} ${label}${ok ? '' : ` — ${hint}`}`);
 
+    const tokenCache = readEtsyTokenCache();
+    const hasEtsyToken = Boolean(process.env.ETSY_ACCESS_TOKEN || tokenCache?.access_token);
+    const hasWriteScope = Boolean(tokenCache?.scope?.split(/\s+/).includes('listings_w'));
+
     console.log('\nEtsy Open API v3:');
     check('ETSY_SHOP_NAME / ETSY_SHOP_ID', Boolean(process.env.ETSY_SHOP_NAME || process.env.ETSY_SHOP_ID), 'Set ETSY_SHOP_NAME=Kulayan in .env');
     check('ETSY_API_KEYSTRING', Boolean(process.env.ETSY_API_KEYSTRING), 'Copy Keystring from Etsy Developer Portal');
     check('ETSY_API_SHARED_SECRET', Boolean(process.env.ETSY_API_SHARED_SECRET), 'Copy Shared Secret from Etsy Developer Portal');
+    check('Etsy OAuth Token', hasEtsyToken, 'Run `pnpm migrate auth etsy`');
     check(
-      'Etsy OAuth Token',
-      Boolean(process.env.ETSY_ACCESS_TOKEN || fs.existsSync(path.join(WORKSPACE_ROOT, '.etsy-tokens.json'))),
-      'Run `pnpm migrate auth etsy`',
+      'Etsy Write Scope (listings_w for 2-way sync)',
+      hasWriteScope,
+      'Run `pnpm migrate auth etsy` to authorize `listings_r listings_w shops_r`',
     );
 
     console.log('\nShopify Admin GraphQL API:');

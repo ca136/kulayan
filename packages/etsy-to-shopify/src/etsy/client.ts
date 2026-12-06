@@ -42,9 +42,15 @@ export class EtsyClient {
 
   private async request<T>(
     apiPath: string,
-    options?: { requireAuth?: boolean; attempt?: number },
+    options?: {
+      method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+      body?: unknown;
+      requireAuth?: boolean;
+      attempt?: number;
+    },
   ): Promise<T> {
     const attempt = options?.attempt ?? 1;
+    const method = options?.method ?? 'GET';
     if (!this.accessToken) {
       this.accessToken = await getValidEtsyAccessToken();
     }
@@ -54,6 +60,10 @@ export class EtsyClient {
       Accept: 'application/json',
     };
 
+    if (options?.body !== undefined) {
+      headers['Content-Type'] = 'application/json';
+    }
+
     if (this.accessToken) {
       headers.Authorization = `Bearer ${this.accessToken}`;
     } else if (options?.requireAuth) {
@@ -62,7 +72,11 @@ export class EtsyClient {
       );
     }
 
-    const res = await fetch(`${ETSY_API_BASE}${apiPath}`, { headers });
+    const res = await fetch(`${ETSY_API_BASE}${apiPath}`, {
+      method,
+      headers,
+      ...(options?.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
+    });
 
     if (res.status === 429 && attempt <= 5) {
       const retryAfter = Number(res.headers.get('retry-after') || '0');
@@ -81,7 +95,7 @@ export class EtsyClient {
 
     if (!res.ok) {
       const body = await res.text();
-      throw new Error(`Etsy API ${res.status} on ${apiPath}: ${body}`);
+      throw new Error(`Etsy API ${res.status} on ${method} ${apiPath}: ${body}`);
     }
 
     return (await res.json()) as T;
@@ -140,6 +154,10 @@ export class EtsyClient {
     return all;
   }
 
+  async getListing(listingId: number): Promise<RawListing> {
+    return this.request<RawListing>(`/listings/${listingId}`);
+  }
+
   async getListingInventory(listingId: number): Promise<EtsyListingInventory> {
     const inv = await this.request<EtsyListingInventory>(
       `/listings/${listingId}/inventory`,
@@ -155,6 +173,95 @@ export class EtsyClient {
         })),
       })),
     };
+  }
+
+  /**
+   * Updates variant quantities on an Etsy listing (requires `listings_w` scope).
+   * Preserves Etsy's property_values, prices, and readiness_state_id fields.
+   */
+  async updateListingInventory(
+    listingId: number,
+    inventory: EtsyListingInventory,
+    quantityByProductId: Map<number, number>,
+  ): Promise<EtsyListingInventory> {
+    const rawInv = inventory as EtsyListingInventory & {
+      readiness_state_on_property?: number[];
+    };
+
+    const products = (inventory.products ?? [])
+      .filter((p) => !p.is_deleted)
+      .map((p) => {
+        const overrideQty = quantityByProductId.get(p.product_id);
+        const offerings = (p.offerings ?? [])
+          .filter((o) => !o.is_deleted)
+          .map((o) => {
+            const rawOffering = o as typeof o & { readiness_state_id?: number };
+            const nextQty =
+              overrideQty !== undefined ? Math.max(0, overrideQty) : o.quantity;
+            const nextEnabled =
+              overrideQty !== undefined ? nextQty > 0 : o.is_enabled;
+            const priceNumber = Number(
+              (o.price.amount / (o.price.divisor || 100)).toFixed(2),
+            );
+            return {
+              price: priceNumber,
+              quantity: nextQty,
+              is_enabled: nextEnabled,
+              ...(rawOffering.readiness_state_id !== undefined
+                ? { readiness_state_id: rawOffering.readiness_state_id }
+                : {}),
+            };
+          });
+
+        return {
+          sku: p.sku ?? '',
+          property_values: (p.property_values ?? []).map((pv) => ({
+            property_id: pv.property_id,
+            value_ids: pv.value_ids,
+            ...(pv.scale_id != null ? { scale_id: pv.scale_id } : {}),
+            values: pv.values,
+          })),
+          offerings,
+        };
+      });
+
+    const payload = {
+      products,
+      price_on_property: inventory.price_on_property ?? [],
+      quantity_on_property: inventory.quantity_on_property ?? [],
+      sku_on_property: inventory.sku_on_property ?? [],
+      ...(rawInv.readiness_state_on_property !== undefined
+        ? { readiness_state_on_property: rawInv.readiness_state_on_property }
+        : {}),
+    };
+
+    return this.request<EtsyListingInventory>(
+      `/listings/${listingId}/inventory`,
+      {
+        method: 'PUT',
+        body: payload,
+        requireAuth: true,
+      },
+    );
+  }
+
+  /**
+   * Deactivates an Etsy listing when total available stock reaches 0
+   * (Etsy forbids setting all offerings to quantity 0 on an active listing).
+   */
+  async updateListingState(
+    shopId: number,
+    listingId: number,
+    state: 'active' | 'inactive',
+  ): Promise<RawListing> {
+    return this.request<RawListing>(
+      `/shops/${shopId}/listings/${listingId}`,
+      {
+        method: 'PATCH',
+        body: { state },
+        requireAuth: true,
+      },
+    );
   }
 
   async getListingImages(listingId: number): Promise<EtsyListingImage[]> {
