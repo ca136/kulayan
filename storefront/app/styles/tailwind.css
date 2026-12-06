@@ -260,10 +260,32 @@ dialog.ui-modal[open] {
 }
 
 /* Prose styling for Shopify HTML product descriptions */
+.product-prose h3,
+.product-prose h4 {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-prose > h3:first-child,
+.product-prose > h4:first-child {
+  margin-top: 0;
+}
+
 .product-prose p {
   margin-bottom: 0.85rem;
   line-height: 1.65;
   color: var(--color-ink-muted);
+}
+
+.product-prose strong {
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
 .product-prose ul {
