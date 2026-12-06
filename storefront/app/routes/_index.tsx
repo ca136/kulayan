@@ -38,10 +38,15 @@ export async function loader({request, context}: Route.LoaderArgs) {
   const collections = collectionsData.collections.nodes
     .filter((c: any) => c.handle !== 'frontpage')
     .slice(0, 4);
-  const products = productsData.products.nodes as ProductCardData[];
+  const curatedProducts = (productsData.frontpage?.products?.nodes ??
+    []) as ProductCardData[];
+  const products =
+    curatedProducts.length > 0
+      ? curatedProducts
+      : (productsData.products.nodes as ProductCardData[]);
   const heroImageUrl =
-    collections.find((c: any) => c.image)?.image?.url ??
     products.find((p) => p.featuredImage)?.featuredImage?.url ??
+    collections.find((c: any) => c.image)?.image?.url ??
     null;
 
   return {
@@ -398,69 +403,83 @@ const HOME_COLLECTIONS_QUERY = `#graphql
   }
 ` as const;
 
-const HOME_PRODUCTS_QUERY = `#graphql
-  query HomeProducts($country: CountryCode, $language: LanguageCode)
-    @inContext(country: $country, language: $language) {
-    products(first: 8, sortKey: BEST_SELLING) {
+const HOME_PRODUCT_CARD_FRAGMENT = `#graphql
+  fragment HomeProductCard on Product {
+    id
+    title
+    handle
+    availableForSale
+    totalInventory
+    priceRange {
+      minVariantPrice {
+        amount
+        currencyCode
+      }
+    }
+    compareAtPriceRange {
+      minVariantPrice {
+        amount
+        currencyCode
+      }
+    }
+    featuredImage {
+      id
+      url
+      altText
+      width
+      height
+    }
+    images(first: 2) {
+      nodes {
+        id
+        url
+        altText
+        width
+        height
+      }
+    }
+    options {
+      name
+      optionValues {
+        name
+      }
+    }
+    variants(first: 60) {
       nodes {
         id
         title
-        handle
         availableForSale
-        totalInventory
-        priceRange {
-          minVariantPrice {
-            amount
-            currencyCode
-          }
-        }
-        compareAtPriceRange {
-          minVariantPrice {
-            amount
-            currencyCode
-          }
-        }
-        featuredImage {
+        image {
           id
           url
           altText
           width
           height
         }
-        images(first: 2) {
-          nodes {
-            id
-            url
-            altText
-            width
-            height
-          }
-        }
-        options {
+        selectedOptions {
           name
-          optionValues {
-            name
-          }
-        }
-        variants(first: 60) {
-          nodes {
-            id
-            title
-            availableForSale
-            image {
-              id
-              url
-              altText
-              width
-              height
-            }
-            selectedOptions {
-              name
-              value
-            }
-          }
+          value
         }
       }
     }
   }
+` as const;
+
+const HOME_PRODUCTS_QUERY = `#graphql
+  query HomeProducts($country: CountryCode, $language: LanguageCode)
+    @inContext(country: $country, language: $language) {
+    frontpage: collection(handle: "frontpage") {
+      products(first: 8, sortKey: MANUAL) {
+        nodes {
+          ...HomeProductCard
+        }
+      }
+    }
+    products(first: 8, sortKey: BEST_SELLING) {
+      nodes {
+        ...HomeProductCard
+      }
+    }
+  }
+  ${HOME_PRODUCT_CARD_FRAGMENT}
 ` as const;
