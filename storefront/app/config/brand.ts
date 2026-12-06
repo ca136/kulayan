@@ -23,6 +23,12 @@ export interface BundleTier {
 
 export const BRAND_CONFIG = {
   name: 'Kulayan',
+  siteUrl: 'https://kulayan.com',
+  social: {
+    instagramUrl: 'https://www.instagram.com/shopkulayan/',
+    instagramHandle: '@ShopKulayan',
+    etsyUrl: 'https://www.etsy.com/shop/Kulayan',
+  },
   tagline:
     'Richly hued organic bamboo essentials and silky travel kimono robes, designed in California and ethically sewn in small batches.',
   locationNote: 'Designed in California · Small-batch made in Manila since 2009',

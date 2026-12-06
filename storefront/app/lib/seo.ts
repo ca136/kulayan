@@ -29,6 +29,17 @@ export function buildSeoMeta(input: PageSeoInput) {
   } = input;
 
   const cleanDesc = description.replace(/\s+/g, ' ').trim().slice(0, 160);
+  const origin = (() => {
+    try {
+      return new URL(url).origin;
+    } catch {
+      return BRAND_CONFIG.siteUrl;
+    }
+  })();
+  const defaultOgImage = `${origin}/og-share.jpg`;
+  const resolvedImage = image || defaultOgImage;
+  const isDefaultCard = resolvedImage === defaultOgImage;
+
   const meta: Array<Record<string, string>> = [
     {title},
     {name: 'description', content: cleanDesc},
@@ -40,21 +51,25 @@ export function buildSeoMeta(input: PageSeoInput) {
     },
     {tagName: 'link', rel: 'canonical', href: url},
     {property: 'og:site_name', content: BRAND_CONFIG.name},
+    {property: 'og:locale', content: 'en_US'},
     {property: 'og:type', content: type === 'product' ? 'product' : 'website'},
     {property: 'og:title', content: title},
     {property: 'og:description', content: cleanDesc},
     {property: 'og:url', content: url},
-    {name: 'twitter:card', content: image ? 'summary_large_image' : 'summary'},
+    {property: 'og:image', content: resolvedImage},
+    {property: 'og:image:alt', content: title},
+    ...(isDefaultCard
+      ? [
+          {property: 'og:image:width', content: '1200'},
+          {property: 'og:image:height', content: '630'},
+        ]
+      : []),
+    {name: 'twitter:card', content: 'summary_large_image'},
     {name: 'twitter:title', content: title},
     {name: 'twitter:description', content: cleanDesc},
+    {name: 'twitter:image', content: resolvedImage},
+    {name: 'twitter:image:alt', content: title},
   ];
-
-  if (image) {
-    meta.push(
-      {property: 'og:image', content: image},
-      {name: 'twitter:image', content: image},
-    );
-  }
 
   if (type === 'product' && priceAmount && priceCurrency) {
     meta.push(

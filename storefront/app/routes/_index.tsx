@@ -18,8 +18,7 @@ export const meta: Route.MetaFunction = ({data}) => {
   return buildSeoMeta({
     title: `${BRAND_CONFIG.name} — Organic Bamboo & Cotton Essentials`,
     description: `${BRAND_CONFIG.tagline} ${BRAND_CONFIG.locationNote}. Free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}.`,
-    url: data?.canonicalUrl ?? '/',
-    image: data?.heroImageUrl,
+    url: data?.canonicalUrl ?? `${BRAND_CONFIG.siteUrl}/`,
   });
 };
 

@@ -35,6 +35,24 @@ export function Footer(_props: FooterProps) {
           <p className="mt-3 text-xs tracking-wide text-canvas/55">
             {BRAND_CONFIG.locationNote}
           </p>
+          <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-medium text-canvas/80">
+            <a
+              href={BRAND_CONFIG.social.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-canvas/20 px-3.5 py-1.5 transition hover:border-surface hover:text-surface"
+            >
+              Instagram ({BRAND_CONFIG.social.instagramHandle})
+            </a>
+            <a
+              href={BRAND_CONFIG.social.etsyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-canvas/20 px-3.5 py-1.5 transition hover:border-surface hover:text-surface"
+            >
+              Etsy Shop (2,237+ Reviews)
+            </a>
+          </div>
         </div>
 
         <div className="md:col-span-3">
@@ -108,6 +126,9 @@ export function Footer(_props: FooterProps) {
             reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to="/pages/contact" className="hover:text-surface">
+              Contact
+            </Link>
             <Link to="/policies/privacy-policy" className="hover:text-surface">
               Privacy
             </Link>

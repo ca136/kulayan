@@ -1,0 +1,21 @@
+{
+  "name": "Kulayan — Organic Bamboo & Cotton Essentials",
+  "short_name": "Kulayan",
+  "description": "Richly hued organic bamboo essentials and silky travel kimono robes, designed in California and ethically sewn in small batches.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfbf9",
+  "theme_color": "#7a3b5e",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
