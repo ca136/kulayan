@@ -21,12 +21,15 @@ function toNumericShopifyId(gid?: string | null): string {
 }
 
 /**
- * Loads third-party tracking scripts after browser idle or first user
- * interaction (whichever happens first) so mobile LCP/TBT stay unaffected,
- * while queued `fbq` / `dataLayer` events from initial load flush immediately.
+ * Loads third-party tracking scripts after `window.load` (+ idle) or first user
+ * interaction (whichever happens first) so mobile LCP/hero assets never compete
+ * for 4G bandwidth, while queued `fbq` / `dataLayer` events flush immediately.
  */
 function scheduleIdleScriptLoad(loadFn: () => void) {
   let loaded = false;
+  let timerId: ReturnType<typeof globalThis.setTimeout> | undefined;
+  let idleId: number | undefined;
+
   const trigger = () => {
     if (loaded) return;
     loaded = true;
@@ -39,9 +42,26 @@ function scheduleIdleScriptLoad(loadFn: () => void) {
     'keydown',
     'scroll',
   ];
+
+  const onWindowLoad = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(trigger, {timeout: 1500});
+    } else {
+      timerId = globalThis.setTimeout(trigger, 500);
+    }
+  };
+
   const cleanup = () => {
     for (const evt of events) {
       window.removeEventListener(evt, trigger);
+    }
+    window.removeEventListener('load', onWindowLoad);
+    if (timerId !== undefined) globalThis.clearTimeout(timerId);
+    if (
+      idleId !== undefined &&
+      typeof window.cancelIdleCallback === 'function'
+    ) {
+      window.cancelIdleCallback(idleId);
     }
   };
 
@@ -49,10 +69,12 @@ function scheduleIdleScriptLoad(loadFn: () => void) {
     window.addEventListener(evt, trigger, {once: true, passive: true});
   }
 
-  if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(trigger, {timeout: 2500});
+  if (document.readyState === 'complete') {
+    onWindowLoad();
   } else {
-    globalThis.setTimeout(trigger, 2000);
+    window.addEventListener('load', onWindowLoad, {once: true});
+    // Safety fallback if a third-party subresource delays window.load
+    timerId = globalThis.setTimeout(trigger, 4500);
   }
 
   return cleanup;
