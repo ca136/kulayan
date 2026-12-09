@@ -71,8 +71,8 @@ export default function HomePage() {
       {/* Editorial Split Hero */}
       <section className="relative overflow-hidden border-b border-border bg-linen/60">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-20">
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-ink">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-ink shadow-xs">
               <span className="text-accent" aria-hidden="true">
                 ★★★★★
               </span>
@@ -81,14 +81,14 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 className="mt-6 font-serif text-5xl font-semibold leading-[1.06] text-ink sm:text-6xl">
-              Richly hued essentials made to live &amp; travel in.
+            <h1 className="mt-6 font-serif text-[2.5rem] font-semibold leading-[1.08] text-ink sm:text-5xl lg:text-[3.5rem]">
+              Soft, vibrant essentials made to live &amp; travel in.
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg">
-              {BRAND_CONFIG.tagline} Soft 67% bamboo organic basics and
-              machine-washable silky kimono robes built for everyday comfort,
-              effortless travel, and wedding mornings.
+              Breathable organic bamboo basics and machine-washable silky kimono
+              robes, designed in California and ethically sewn in small batches
+              for everyday comfort, effortless travel, and wedding mornings.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -113,8 +113,8 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-linen shadow-xl shadow-ink/5 sm:aspect-[5/4] lg:aspect-[4/5]">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface shadow-xl shadow-ink/6 ring-1 ring-border/80 sm:aspect-[5/4] lg:aspect-[4/5]">
               {heroImage ? (
                 <Image
                   data={heroImage}
@@ -122,14 +122,14 @@ export default function HomePage() {
                   fetchPriority="high"
                   loading="eager"
                   decoding="sync"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-linen text-sm text-ink-muted">
                   Featured collection photography
                 </div>
               )}
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 rounded-2xl bg-surface/94 px-5 py-4 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
+              <div className="pointer-events-none absolute inset-x-4 bottom-4 rounded-2xl border border-border/80 bg-surface/95 px-5 py-4 shadow-lg shadow-ink/10 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
                   7,400+ Orders · Small-Batch Studio
                 </p>
@@ -144,9 +144,12 @@ export default function HomePage() {
 
       {/* Value / Trust Pillars Strip */}
       <section className="border-b border-border bg-surface">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          {BRAND_CONFIG.trustPillars.map((pillar) => (
-            <div key={pillar.title} className="flex flex-col gap-1">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-border/70 lg:px-8">
+          {BRAND_CONFIG.trustPillars.map((pillar, idx) => (
+            <div
+              key={pillar.title}
+              className={`flex flex-col gap-1 ${idx > 0 ? 'lg:pl-6' : ''} ${idx < BRAND_CONFIG.trustPillars.length - 1 ? 'lg:pr-6' : ''}`}
+            >
               <p className="text-sm font-semibold text-ink">{pillar.title}</p>
               <p className="text-xs leading-relaxed text-ink-muted">
                 {pillar.description}
@@ -196,12 +199,12 @@ export default function HomePage() {
                 Bridal Morning Packages
               </span>
               <h2 className="mt-4 font-serif text-3xl font-semibold text-ink sm:text-4xl">
-                Organic bridal getting-ready sets they&apos;ll actually re-wear.
+                Bridal getting-ready sets they&apos;ll actually wear again.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Coordinate tonal sage, ivory, dusty rose, or terracotta robes
-                and lounge essentials for your entire wedding morning—ships in
-                1–2 business days with group savings up to 25%.
+                Coordinate silky kimono robes and soft organic lounge essentials
+                in sage, ivory, dusty rose, or terracotta — ships in 1–2
+                business days with group savings up to 25%.
               </p>
             </div>
             <div className="mt-8">
@@ -224,9 +227,9 @@ export default function HomePage() {
                 Build your top drawer &amp; save up to 20%.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Combine organic cotton boybriefs, bamboo wrap tops, and
-                everyday basics across any color or size. Add 3+ pieces for 15%
-                off or 5+ pieces for 20% off + free U.S. shipping.
+                Combine organic bamboo boybriefs, wrap tops, and everyday basics
+                across any color or size. Add 3+ pieces for 15% off or 5+ pieces
+                for 20% off + free U.S. shipping.
               </p>
             </div>
             <div className="mt-8">
@@ -248,7 +251,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                Curated Categories
+                By Category
               </p>
               <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl">
                 Shop by Collection
@@ -274,7 +277,7 @@ export default function HomePage() {
                   key={collection.id}
                   to={`/collections/${collection.handle}`}
                   prefetch="intent"
-                  className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-linen"
+                  className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface ring-1 ring-border/75"
                 >
                   {coverImage && (
                     <Image
@@ -284,7 +287,7 @@ export default function HomePage() {
                       className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/75 via-ink/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5">
                     <h3 className="font-serif text-2xl font-semibold text-surface">
                       {collection.title}
@@ -315,7 +318,7 @@ export default function HomePage() {
           {featuredReviews.map((review) => (
             <blockquote
               key={review.id}
-              className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6"
+              className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition hover:shadow-md hover:shadow-ink/5"
             >
               <div>
                 <p className="text-sm text-accent" aria-label={`${review.rating} out of 5 stars`}>
@@ -328,10 +331,12 @@ export default function HomePage() {
                   &ldquo;{review.body}&rdquo;
                 </p>
               </div>
-              <footer className="mt-5 flex items-center justify-between border-t border-border pt-4 text-xs">
+              <footer className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4 text-xs">
                 <span className="font-semibold text-ink">{review.author}</span>
-                <span className="text-ink-muted">
-                  {review.productLabel ?? review.verifiedSource}
+                <span className="truncate text-ink-muted">
+                  {review.productLabel && review.productLabel !== review.title
+                    ? review.productLabel
+                    : (review.dateLabel ?? 'Verified Purchase')}
                 </span>
               </footer>
             </blockquote>

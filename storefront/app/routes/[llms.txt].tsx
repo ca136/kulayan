@@ -26,7 +26,7 @@ export async function loader({request, context}: Route.LoaderArgs) {
     `> ${BRAND_CONFIG.tagline} ${BRAND_CONFIG.locationNote}. Rated ${rating.score}/5 across ${rating.countLabel}.`,
     '',
     '## Key Store Facts',
-    `- **Materials**: Organic bamboo, certified organic cotton, and gentle four-way stretch spandex.`,
+    `- **Materials**: 67% bamboo, 28% certified organic cotton, and 5% spandex jersey knit for essentials; lightweight, machine-washable faux silk for kimono robes.`,
     `- **Production**: Ethically small-batch cut and sewn in Manila; in-stock orders ship within 1–2 business days from California.`,
     `- **Shipping**: Free U.S. shipping on orders over $${BRAND_CONFIG.freeShippingThreshold}.`,
     `- **Returns & Exchanges**: 14-day returns and exchanges on unworn regular apparel (contact within 7 days of delivery; intimates and discounted kimonos final sale).`,

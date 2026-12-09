@@ -30,10 +30,10 @@ export const BRAND_CONFIG = {
     etsyUrl: 'https://www.etsy.com/shop/Kulayan',
   },
   tagline:
-    'Richly hued organic bamboo essentials and silky travel kimono robes, designed in California and ethically sewn in small batches.',
+    'Vibrant organic bamboo essentials and silky travel kimono robes, designed in California and ethically sewn in small batches.',
   locationNote: 'Designed in California · Small-batch made in Manila since 2009',
   announcement:
-    'Free U.S. shipping over $70 · 7,400+ orders sold · Organic bamboo & silky travel kimonos',
+    'Free U.S. shipping over $70 · 7,400+ orders shipped · Organic bamboo & silky travel kimonos',
   freeShippingThreshold: 70,
   currencySymbol: '$',
   ratingSummary: {
@@ -60,21 +60,21 @@ export const BRAND_CONFIG = {
     {
       title: 'Wrinkle-Free Travel Kimonos',
       description:
-        'Machine-washable silky robes made to pack in a suitcase, glow in bridal photos, and wear year-round.',
+        'Machine-washable silky robes that pack effortlessly, photograph beautifully on wedding mornings, and wear year-round.',
     },
     {
       title: 'Small-Batch Since 2009',
       description:
-        'Designed in California and thoughtfully produced in Manila with 7,400+ happy orders.',
+        'Designed in California and ethically sewn in Manila, with 7,400+ orders shipped.',
     },
     {
       title: 'Free U.S. Shipping $70+',
       description:
-        'In-stock pieces ship quickly from California directly to your door.',
+        'In-stock pieces ship from our California studio within 1–2 business days.',
     },
   ],
   sizeGuide: {
-    note: 'Measurements are Bust (not bra size), Waist, and Hip in inches. Many of our organic bamboo pieces contain 5% spandex for comfortable stretch, though our sizing runs slightly smaller than big mall brands like Gap or J.Crew — size up if you prefer a relaxed fit.',
+    note: 'Measurements are Bust (not bra size), Waist, and Hip in inches. Most of our organic bamboo pieces include 5% spandex for comfortable stretch, though our sizing runs slightly smaller than brands like Gap or J.Crew — size up if you prefer a relaxed fit.',
     rows: [
       {size: 'XS', us: '0–2', bust: '32"', waist: '26–28"', hip: '34"'},
       {size: 'S', us: '4–6', bust: '34"', waist: '28–30"', hip: '36"'},
@@ -87,22 +87,22 @@ export const BRAND_CONFIG = {
     {
       question: 'What are Kulayan garments made from?',
       answer:
-        'Our organic tops, convertible infinity wraps, leggings, and undies are sewn from our signature 67% bamboo, 28% certified organic cotton, and 5% spandex jersey knit. Our Bohemian Kimono Robes are made from richly hued, lightweight, machine-washable faux silk.',
+        'Our organic tops, convertible infinity wraps, leggings, and undies are sewn from our signature 67% bamboo, 28% certified organic cotton, and 5% spandex jersey knit. Our Bohemian Kimono Robes are made from lightweight, machine-washable faux silk in vibrant prints.',
     },
     {
       question: 'How does Kulayan sizing run?',
       answer:
-        'Our bamboo-cotton jersey has gentle four-way stretch, though overall our sizing runs slightly smaller than large mall brands like Gap or J.Crew. If you are between sizes or prefer a relaxed fit (especially in undies), we recommend sizing up.',
+        'Our bamboo-cotton jersey has gentle four-way stretch, though overall our sizing runs slightly smaller than brands like Gap or J.Crew. If you’re between sizes or prefer a relaxed fit (especially in undies), we recommend sizing up.',
     },
     {
       question: 'How do I choose colors for multi-pack undies?',
       answer:
-        'Right on the product page before clicking Add to Bag, use the Color Preference field to list your favorite shades (for example: Blackberry, Earth Red, Black). If left blank, we curate a balanced assortment from our in-stock palette.',
+        'Before clicking Add to Bag on the product page, use the Color Preference field to list your favorite shades (for example: Blackberry, Earth Red, Black). Leave it blank and we’ll hand-pick a balanced assortment from our in-stock colors.',
     },
     {
       question: 'What is your return & exchange policy?',
       answer:
-        'We gladly accept returns and exchanges on unworn regular apparel—just contact us within 7 days of delivery and ship items back within 14 days. For hygiene reasons, intimate items (undies) are final sale; discounted kimono robes and final-sale items are also non-refundable.',
+        'We gladly accept returns and exchanges on unworn regular apparel — just contact us within 7 days of delivery and ship items back within 14 days. For hygiene reasons, intimate items (undies) are final sale; discounted kimono robes and final-sale items are also non-refundable.',
     },
   ],
   featuredReviews: [

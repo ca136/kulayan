@@ -24,10 +24,10 @@ export function Header({cart}: HeaderProps) {
       {/* Subtle Jewel-Tone Signature Bar inspired by Kulayan's official banner */}
       <div
         aria-hidden="true"
-        className="h-1 w-full bg-gradient-to-r from-[#2d8b96] via-[#7a3b5e] via-[#a93769] to-[#cf6435]"
+        className="h-1 w-full bg-[linear-gradient(90deg,#2d8b96,#7a3b5e,#a93769,#cf6435)]"
       />
       {/* Compact Conversion Announcement Bar */}
-      <div className="bg-ink px-4 py-2 text-center text-xs font-medium tracking-wide text-canvas">
+      <div className="bg-ink px-4 py-2 text-center text-[11px] font-medium leading-snug tracking-wide text-canvas sm:text-xs">
         <span>{BRAND_CONFIG.announcement}</span>
       </div>
 
@@ -58,14 +58,14 @@ export function Header({cart}: HeaderProps) {
             <NavLink
               to="/"
               prefetch="intent"
-              className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2rem]"
+              className="shrink-0 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-[2rem]"
             >
               {BRAND_CONFIG.name}
             </NavLink>
 
             <nav
               aria-label="Primary"
-              className="hidden items-center gap-7 md:flex"
+              className="hidden items-center gap-6 md:flex lg:gap-7"
             >
               {BRAND_CONFIG.navLinks.map((item) => (
                 <NavLink
@@ -74,7 +74,7 @@ export function Header({cart}: HeaderProps) {
                   end
                   prefetch="intent"
                   className={({isActive}) =>
-                    `text-sm font-medium transition ${
+                    `whitespace-nowrap text-sm font-medium transition ${
                       isActive
                         ? 'text-accent underline decoration-accent/50 underline-offset-8'
                         : 'text-ink-muted hover:text-ink'

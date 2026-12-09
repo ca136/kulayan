@@ -182,7 +182,7 @@ export function ProductCard({
                 aspectRatio="4/5"
                 loading={loading}
                 decoding="async"
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
               />
               {showHoverSecondary && secondaryImage && (
                 <Image
@@ -192,7 +192,7 @@ export function ProductCard({
                   loading="lazy"
                   fetchPriority="low"
                   decoding="async"
-                  className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover opacity-0 transition duration-500 sm:block sm:group-hover:opacity-100"
+                  className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-top opacity-0 transition duration-500 sm:block sm:group-hover:opacity-100"
                 />
               )}
             </>
@@ -254,60 +254,16 @@ export function ProductCard({
         )}
       </div>
 
-      <div className="mt-3 flex flex-1 flex-col justify-between gap-1.5">
-        <div>
-          <Link
-            to={productHref}
-            prefetch="intent"
-            className="line-clamp-2 text-sm font-medium leading-snug text-ink transition group-hover:text-accent"
-          >
-            {product.title}
-          </Link>
+      <div className="mt-3 flex flex-col gap-1.5">
+        <Link
+          to={productHref}
+          prefetch="intent"
+          className="line-clamp-2 text-sm font-medium leading-snug text-ink transition group-hover:text-accent"
+        >
+          {product.title}
+        </Link>
 
-          {swatches.length > 0 && (
-            <div
-              className="-mx-1.5 mt-1.5 flex flex-wrap items-center gap-0.5"
-              role="group"
-              aria-label="Available colors"
-            >
-              {swatches.slice(0, 8).map((swatch) => {
-                const isSelected = activeSwatch?.key === swatch.key;
-                return (
-                  <button
-                    key={swatch.key}
-                    type="button"
-                    title={swatch.label}
-                    aria-label={`View ${swatch.label}`}
-                    aria-pressed={isSelected}
-                    onClick={() =>
-                      setSelectedSwatchKey((prev) =>
-                        prev === swatch.key ? null : swatch.key,
-                      )
-                    }
-                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition hover:scale-110"
-                  >
-                    <span
-                      className={`h-4 w-4 rounded-full border border-ink/25 ${
-                        isSelected ? 'ring-2 ring-ink ring-offset-1' : ''
-                      }`}
-                      style={{backgroundColor: swatch.hex}}
-                    />
-                  </button>
-                );
-              })}
-              {swatches.length > 8 && (
-                <Link
-                  to={`/products/${product.handle}`}
-                  className="px-1.5 text-[11px] font-medium text-ink-muted hover:text-ink"
-                >
-                  +{swatches.length - 8}
-                </Link>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="mt-1 flex items-baseline gap-2 text-sm">
+        <div className="flex items-baseline gap-2 text-sm">
           <span className="font-semibold text-ink">
             <Money as="span" data={minPrice as any} />
           </span>
@@ -317,6 +273,48 @@ export function ProductCard({
             </span>
           )}
         </div>
+
+        {swatches.length > 0 && (
+          <div
+            className="-mx-1.5 mt-0.5 flex flex-wrap items-center gap-0.5"
+            role="group"
+            aria-label="Available colors"
+          >
+            {swatches.slice(0, 8).map((swatch) => {
+              const isSelected = activeSwatch?.key === swatch.key;
+              return (
+                <button
+                  key={swatch.key}
+                  type="button"
+                  title={swatch.label}
+                  aria-label={`View ${swatch.label}`}
+                  aria-pressed={isSelected}
+                  onClick={() =>
+                    setSelectedSwatchKey((prev) =>
+                      prev === swatch.key ? null : swatch.key,
+                    )
+                  }
+                  className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition hover:scale-110"
+                >
+                  <span
+                    className={`h-4 w-4 rounded-full border border-ink/25 ${
+                      isSelected ? 'ring-2 ring-ink ring-offset-1' : ''
+                    }`}
+                    style={{backgroundColor: swatch.hex}}
+                  />
+                </button>
+              );
+            })}
+            {swatches.length > 8 && (
+              <Link
+                to={`/products/${product.handle}`}
+                className="px-1.5 text-[11px] font-medium text-ink-muted hover:text-ink"
+              >
+                +{swatches.length - 8}
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

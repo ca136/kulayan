@@ -38,7 +38,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
     eyebrow: 'Bridal Getting-Ready Collection',
     headline: 'Silky kimono robes your bridesmaids will actually wear again.',
     subheadline:
-      'Skip stiff, see-through wedding robes. Our richly hued, machine-washable travel kimono robes drape effortlessly for wedding morning photos, pack wrinkle-free for honeymoons, and double as resort coverups long after.',
+      'Skip stiff, see-through wedding robes. Our silky, machine-washable travel kimono robes drape effortlessly for wedding morning photos, pack wrinkle-free for honeymoons, and double as resort coverups long after.',
     ctaLabel: 'Build Your Bridal Package',
     secondaryCtaLabel: 'Browse All Kimono Robes',
     secondaryCtaTo: '/collections/kimono-robes',
@@ -61,8 +61,8 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         itemCount: 3,
         savingsLabel: 'Save 15%',
         highlights: [
-          'Mix any sizes XS–XL across your group',
-          'Coordinate matching or tonal shades',
+          'Mix any sizes across your group (XS/S–3X/4XL in robes, XS–XL in apparel)',
+          'Coordinate matching or complementary shades',
           'Free priority U.S. shipping included',
         ],
       },
@@ -95,16 +95,16 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
     ],
     benefits: [
       {
-        title: 'Photogenic Rich Drape',
-        body: 'Richly hued botanical & paisley prints photograph beautifully in natural morning light and convert into a resort wrap or coverup.',
+        title: 'Effortless Drape & Color',
+        body: 'Vibrant botanical and paisley prints photograph beautifully in natural morning light, then double as a resort wrap or beach coverup.',
       },
       {
         title: 'Inclusive, Forgiving Sizing',
-        body: 'Relaxed wrap silhouettes (XS/S through 3X/4XL in Short & Knee Length) flatter every body type without stressful measurements.',
+        body: 'Relaxed wrap styles (XS/S through 3X/4XL in Short & Knee Length) flatter every body type without stressful measurements.',
       },
       {
         title: 'Wrinkle-Free & Ready to Ship',
-        body: 'Machine washable, suitcase-friendly, and already sewn in small batches—ships in 1–2 business days from California.',
+        body: 'Machine washable, suitcase-friendly, and sewn in small batches — ready to ship in 1–2 business days from California.',
       },
     ],
     testimonial: {
@@ -117,17 +117,17 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
       {
         question: 'Can I mix different sizes and colors in one bridal order?',
         answer:
-          'Absolutely. Add each bridesmaid’s size and preferred color to your bag below—bundle savings apply automatically at checkout.',
+          'Absolutely. Add each bridesmaid’s size and preferred color to your bag below — bundle savings apply automatically at checkout.',
       },
       {
         question: 'How soon before the wedding should we order?',
         answer:
-          'Because Kulayan pieces are produced in small batches, once a color/size sells through it may not restock. In-stock orders ship within 1–2 business days from California.',
+          'Because Kulayan pieces are produced in small batches, once a color or size sells out it may not restock. In-stock orders ship within 1–2 business days from California.',
       },
       {
         question: 'What if a bridesmaid needs a different size?',
         answer:
-          'We offer easy 14-day returns and exchanges on unworn regular apparel—contact us within 7 days of delivery. Discounted kimono robes are final sale.',
+          'We offer easy 14-day returns and exchanges on unworn regular apparel — contact us within 7 days of delivery. Discounted kimono robes are final sale.',
       },
     ],
   },
@@ -136,7 +136,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
     eyebrow: 'Build Your Daily Rotation',
     headline: 'Refresh your top drawer with breathable organic bamboo & cotton.',
     subheadline:
-      'Ultra-soft essentials designed to disappear under clothing, breathe all day, and replace synthetic basics for good. Mix any silhouettes, colors, and sizes.',
+      'Ultra-soft essentials that lie flat under clothing, breathe all day, and replace stiff synthetic basics for good. Mix any styles, colors, and sizes.',
     ctaLabel: 'Start Building Your Bundle',
     secondaryCtaLabel: 'Shop Organic Tops',
     secondaryCtaTo: '/collections/organic-tops-and-wraps',
@@ -155,7 +155,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
       {
         id: 'trio-pack',
         name: 'The 3-Piece Starter',
-        subtitle: 'Try your favorite silhouettes',
+        subtitle: 'Try your favorite styles',
         itemCount: 3,
         savingsLabel: 'Save 15%',
         highlights: [
@@ -173,7 +173,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         savingsLabel: 'Save 20%',
         recommended: true,
         highlights: [
-          'Our highest-converting everyday pack',
+          'Our most popular everyday pack',
           'Qualifies for free U.S. shipping',
           '14-day returns & exchanges on unworn apparel',
         ],
@@ -183,11 +183,11 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         name: 'The Complete Drawer Refresh',
         subtitle: '7+ organic essentials',
         itemCount: 7,
-        savingsLabel: 'Save 20% + Free Ship',
+        savingsLabel: 'Save 20%',
         highlights: [
           'Combine undies, wrap tops & loungewear',
-          'Zero synthetics touching your skin',
-          'Priority studio fulfillment',
+          'Breathable 67% bamboo & 28% organic cotton knit',
+          'Free U.S. shipping + priority studio fulfillment',
         ],
       },
     ],
@@ -197,12 +197,12 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         body: 'Organic bamboo and cotton wick moisture and keep skin cool without harsh chemical finishes.',
       },
       {
-        title: 'Zero-Dig Soft Bands',
-        body: 'Thoughtful construction lies flat under fitted jeans, dresses, and activewear.',
+        title: 'Smooth, No-Dig Fit',
+        body: 'Soft waistbands and flat seams disappear under fitted jeans, dresses, and activewear.',
       },
       {
-        title: 'Built for Real Washes',
-        body: 'Mid-weight knit retains its color and recovery long after fast-fashion basics pill.',
+        title: 'Made to Last Wash After Wash',
+        body: 'Our mid-weight knit holds its color and shape long after fast-fashion basics fade and pill.',
       },
     ],
     testimonial: {
@@ -220,7 +220,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
       {
         question: 'How does sizing run?',
         answer:
-          'Our silhouettes run true to U.S. sizing with comfortable stretch. Check the Size Guide on any product if you are between sizes.',
+          'Our bamboo-cotton jersey has gentle stretch, though sizing runs slightly smaller than brands like Gap or J.Crew. If you’re between sizes or prefer a relaxed fit, we recommend sizing up — check the Size Guide on any product page for exact measurements.',
       },
     ],
   },

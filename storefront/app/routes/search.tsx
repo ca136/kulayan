@@ -58,7 +58,7 @@ export default function SearchPage() {
             name="q"
             type="search"
             defaultValue={term}
-            placeholder="Search organic cotton, bamboo, bridal, sage..."
+            placeholder="Search kimono robes, bamboo, boybriefs, bridal..."
             className="flex-1 rounded-full border border-border-strong bg-surface px-5 py-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
           />
           <button
@@ -73,7 +73,7 @@ export default function SearchPage() {
       {term && products.length === 0 && (
         <p className="mt-12 text-sm text-ink-muted">
           No items matched &ldquo;{term}&rdquo;. Try another keyword like
-          &ldquo;bamboo&rdquo;, &ldquo;cotton&rdquo;, or browse all essentials.
+          &ldquo;kimono&rdquo;, &ldquo;bamboo&rdquo;, or &ldquo;cotton&rdquo;.
         </p>
       )}
 

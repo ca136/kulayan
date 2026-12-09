@@ -222,7 +222,9 @@ export function ErrorBoundary() {
         Error {errorStatus}
       </p>
       <h1 className="mt-3 text-4xl font-semibold text-ink sm:text-5xl">
-        We couldn&apos;t find that page
+        {errorStatus === 404
+          ? "We couldn't find that page"
+          : 'Something went wrong'}
       </h1>
       <p className="mt-4 text-sm text-ink-muted">{String(errorMessage)}</p>
       <Link

@@ -250,17 +250,20 @@ function ProductDetailContent({
   ).some((o) => /pack|quantity/i.test(o.name));
 
   const fabricLabel = isKimono
-    ? 'Silky Travel Faux Silk'
-    : '67% Bamboo · 28% Org. Cotton';
-  const returnLabel =
-    isKimono || isUndies ? 'Final Sale (Hygiene / Promo)' : '14-Day Returns & Exchanges';
+    ? 'Lightweight Travel Faux Silk'
+    : '67% Bamboo · 28% Organic Cotton';
+  const returnLabel = isUndies
+    ? 'Final Sale (Intimates)'
+    : isKimono
+      ? 'Final Sale (Promo)'
+      : '14-Day Returns & Exchanges';
   const careText = isKimono
     ? 'Lightweight, wrinkle-free faux silk that packs effortlessly for travel and bridal mornings. Wash cold with like colors before first wear and hang dry.'
     : 'Our signature 67% bamboo, 28% certified organic cotton, and 5% spandex jersey knit. Machine wash cold on gentle cycle and lay flat or hang dry.';
   const shippingPolicyText =
     isKimono || isUndies
-      ? `In-stock pieces ship quickly from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. ${isUndies ? 'For hygiene reasons, intimate items are non-refundable.' : 'Discounted kimono robes are final sale.'}`
-      : `In-stock pieces ship quickly from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. Returns and exchanges are accepted on unworn items — contact us within 7 days of delivery and ship back within 14 days.`;
+      ? `In-stock pieces ship in 1–2 business days from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. ${isUndies ? 'For hygiene reasons, intimate items are non-refundable.' : 'Discounted kimono robes are final sale.'}`
+      : `In-stock pieces ship in 1–2 business days from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. Returns and exchanges are accepted on unworn items — contact us within 7 days of delivery and ship back within 14 days.`;
 
   // Rich Product JSON-LD (Google Merchant / Shopping + AI Shopping Agents)
   const prices = variants.map((v) => Number.parseFloat(v.price.amount));
@@ -386,7 +389,7 @@ function ProductDetailContent({
 
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: High-Speed Editorial Gallery */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface ring-1 ring-border/75">
               {displayedImage ? (
                 <Image
@@ -395,7 +398,7 @@ function ProductDetailContent({
                   fetchPriority="high"
                   loading="eager"
                   decoding="sync"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center text-sm text-ink-muted">
@@ -405,7 +408,7 @@ function ProductDetailContent({
             </div>
 
             {galleryImages.length > 1 && (
-              <div className="mt-4 grid grid-cols-5 gap-3 sm:grid-cols-6">
+              <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:pb-0">
                 {galleryImages.map((img, i) => {
                   const isActive = displayedImage?.url === img.url;
                   return (
@@ -414,7 +417,7 @@ function ProductDetailContent({
                       type="button"
                       onClick={() => setActiveImageUrl(img.url)}
                       aria-label={`View photo ${i + 1}`}
-                      className={`aspect-[4/5] cursor-pointer overflow-hidden rounded-xl border-2 bg-linen transition ${
+                      className={`aspect-[4/5] w-16 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-linen transition sm:w-auto ${
                         isActive
                           ? 'border-accent'
                           : 'border-transparent opacity-75 hover:opacity-100'
@@ -425,7 +428,7 @@ function ProductDetailContent({
                         sizes="110px"
                         fetchPriority="low"
                         loading="lazy"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover object-top"
                       />
                     </button>
                   );
@@ -435,7 +438,7 @@ function ProductDetailContent({
           </div>
 
           {/* Right: Conversion Buy Box */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="flex items-center gap-2 text-xs text-ink-muted">
                 <span className="text-accent" aria-hidden="true">
@@ -506,7 +509,11 @@ function ProductDetailContent({
                           }`}
                         >
                           <span
-                            className="h-3.5 w-3.5 rounded-full border border-ink/20"
+                            className={`h-3.5 w-3.5 rounded-full border ${
+                              isCurrent
+                                ? 'border-surface/50 ring-1 ring-surface/25'
+                                : 'border-ink/20'
+                            }`}
                             style={{
                               backgroundColor: resolveSwatchHex(
                                 sib.color,
@@ -573,7 +580,11 @@ function ProductDetailContent({
                                 } ${!available ? 'opacity-45 line-through' : ''}`}
                               >
                                 <span
-                                  className="h-3.5 w-3.5 rounded-full border border-ink/20"
+                                  className={`h-3.5 w-3.5 rounded-full border ${
+                                    selected
+                                      ? 'border-surface/50 ring-1 ring-surface/25'
+                                      : 'border-ink/20'
+                                  }`}
                                   style={{
                                     backgroundColor: resolveSwatchHex(name),
                                   }}
@@ -633,7 +644,7 @@ function ProductDetailContent({
                     type="text"
                     value={colorPreference}
                     onChange={(e) => setColorPreference(e.target.value)}
-                    placeholder="e.g., Blackberry, Earth Red, Black — or leave blank for studio assortment"
+                    placeholder="e.g., Blackberry, Earth Red, Black — or leave blank for a curated assortment"
                     className="mt-2 w-full rounded-xl border border-border-strong bg-surface px-4 py-2.5 text-xs text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
                   />
                 </div>

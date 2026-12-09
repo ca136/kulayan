@@ -114,7 +114,10 @@ export function Footer(_props: FooterProps) {
             </li>
             <li>67% Bamboo · 28% Organic Cotton · 5% Spandex essentials</li>
             <li>Machine-washable, suitcase-friendly silky kimono robes</li>
-            <li>14-day returns on regular apparel (intimates &amp; kimonos final sale)</li>
+            <li>
+              14-day returns on regular apparel (intimates &amp; discounted
+              kimonos final sale)
+            </li>
           </ul>
         </div>
       </div>

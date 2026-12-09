@@ -53,8 +53,9 @@ export default function CollectionsIndexPage() {
           Collections
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-          Explore small-batch organic bamboo &amp; cotton silhouettes by
-          category, or jump straight to our bridal and mix-and-match packages.
+          Explore our small-batch organic bamboo essentials and silky kimono
+          robes by category, or jump straight to bridal and mix-and-match
+          bundles.
         </p>
       </div>
 
@@ -69,7 +70,7 @@ export default function CollectionsIndexPage() {
               key={collection.id}
               to={`/collections/${collection.handle}`}
               prefetch="intent"
-              className="group relative aspect-[4/3] overflow-hidden rounded-2xl bg-linen"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface ring-1 ring-border/75"
             >
               {coverImage ? (
                 <Image

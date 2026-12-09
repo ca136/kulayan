@@ -114,7 +114,7 @@ export function CartDrawerContent({
         <div className="mt-2.5 flex items-center justify-between text-xs">
           {activeBundleTier ? (
             <span className="inline-flex items-center gap-1 font-medium text-sage">
-              ✓ Bundle tier reached: {activeBundleTier.label}
+              ✓ Bundle savings unlocked: {activeBundleTier.label}
             </span>
           ) : nextBundleTier ? (
             <span className="text-ink-muted">

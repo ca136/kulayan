@@ -151,7 +151,7 @@ export default function CollectionPage() {
             id="collection-sort"
             value={sort}
             onChange={(e) => setSearchParams({sort: e.target.value})}
-            className="cursor-pointer rounded-full border border-border-strong bg-surface py-2 pl-4 pr-8 text-xs font-medium text-ink focus:border-accent focus:outline-none"
+            className="ui-select cursor-pointer rounded-full border border-border-strong bg-surface py-2 pl-4 text-xs font-medium text-ink focus:border-accent focus:outline-none"
           >
             <option value="featured">Sort: Featured</option>
             <option value="price-asc">Price: Low to High</option>

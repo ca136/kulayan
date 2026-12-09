@@ -97,7 +97,7 @@ function SearchAside() {
             Popular Searches
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {['Bamboo', 'Organic Cotton', 'Bridal', 'Wrap Top', 'Undies'].map(
+            {['Kimono', 'Bamboo', 'Organic Cotton', 'Bridal', 'Wrap Top', 'Undies'].map(
               (term) => (
                 <a
                   key={term}

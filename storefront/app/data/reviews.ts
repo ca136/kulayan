@@ -48,17 +48,28 @@ export function getShopRatingSummary() {
   };
 }
 
+function formatReviewBody(text: string): string {
+  const cleaned = text.trim().replace(/\s+,/g, ', ').replace(/\s{2,}/g, ' ');
+  return cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : cleaned;
+}
+
 export function getFeaturedShopReviews(): ReviewItem[] {
   const featured = MIGRATED_REVIEWS?.featured ?? [];
-  const mapped: ReviewItem[] = featured
-    .filter((r) => r.rating === 5 && r.review.length >= 25 && r.review.length <= 260)
+  const candidates: ReviewItem[] = featured
+    .filter(
+      (r) =>
+        r.rating === 5 &&
+        r.review.trim().length >= 65 &&
+        r.review.trim().length <= 240 &&
+        !/missing point|no tags is ideal/i.test(r.review),
+    )
     .map((r, idx) => ({
       id: `etsy-feat-${idx}`,
       author: 'Verified Etsy Buyer',
       rating: r.rating,
       title: r.productTitle || 'Verified 5-Star Review',
-      body: r.review,
-      productLabel: r.productTitle ?? 'Verified Etsy Buyer',
+      body: formatReviewBody(r.review),
+      productLabel: r.productTitle ?? undefined,
       verifiedSource: 'Verified Etsy Buyer',
       dateLabel: new Date(r.createdAt).toLocaleDateString('en-US', {
         month: 'short',
@@ -66,8 +77,18 @@ export function getFeaturedShopReviews(): ReviewItem[] {
       }),
     }));
 
-  const unique = dedupeReviews(mapped);
-  return unique.length >= 3 ? unique.slice(0, 3) : [...BRAND_CONFIG.featuredReviews];
+  const unique = dedupeReviews(candidates);
+  const diverse: ReviewItem[] = [];
+  const seenProducts = new Set<string>();
+  for (const item of unique) {
+    const key = (item.productLabel || item.id).toLowerCase();
+    if (seenProducts.has(key)) continue;
+    seenProducts.add(key);
+    diverse.push(item);
+    if (diverse.length === 3) break;
+  }
+
+  return diverse.length >= 3 ? diverse : [...BRAND_CONFIG.featuredReviews];
 }
 
 export function getReviewsForProduct(handle: string): ReviewItem[] {

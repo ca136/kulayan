@@ -141,12 +141,12 @@ function CampaignContent({
       {/* Focused High-Conversion Landing Hero */}
       <section className="border-b border-border bg-linen/70">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:py-16">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-accent shadow-xs">
               {campaign.eyebrow}
             </span>
 
-            <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] text-ink sm:text-5xl lg:text-[3.4rem]">
+            <h1 className="mt-5 font-serif text-[2.25rem] font-semibold leading-[1.08] text-ink sm:text-5xl lg:text-[3.4rem]">
               {campaign.headline}
             </h1>
 
@@ -159,14 +159,14 @@ function CampaignContent({
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
                 {campaign.colorPaletteTitle}
               </p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-3">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2">
                 {campaign.colorPalette.map((swatch) => (
                   <div
                     key={swatch.name}
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-ink"
+                    className="inline-flex items-center gap-2 text-xs font-medium text-ink"
                   >
                     <span
-                      className="h-3.5 w-3.5 rounded-full border border-ink/20"
+                      className="h-3.5 w-3.5 rounded-full border border-ink/20 shadow-xs"
                       style={{backgroundColor: swatch.hex}}
                     />
                     {swatch.name}
@@ -197,8 +197,8 @@ function CampaignContent({
             </p>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl bg-linen shadow-lg shadow-ink/5">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface shadow-lg shadow-ink/6 ring-1 ring-border/80">
               {heroImage ? (
                 <Image
                   data={heroImage}
@@ -206,7 +206,7 @@ function CampaignContent({
                   fetchPriority="high"
                   loading="eager"
                   decoding="sync"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-top"
                 />
               ) : (
                 <div className="flex h-full items-center justify-center text-sm text-ink-muted">
@@ -228,8 +228,8 @@ function CampaignContent({
             Choose Your Package Tier
           </h2>
           <p className="mt-2 text-sm text-ink-muted">
-            Select a bundle size below, then mix any silhouettes, colors, and
-            sizes into your bag.
+            Pick a bundle size below, then mix and match any styles, colors, and
+            sizes.
           </p>
         </div>
 
@@ -253,11 +253,11 @@ function CampaignContent({
                     {pkg.badge}
                   </span>
                 )}
-                <div className="flex items-baseline justify-between gap-2">
+                <div className="flex items-start justify-between gap-3">
                   <h3 className="font-serif text-2xl font-semibold text-ink">
                     {pkg.name}
                   </h3>
-                  <span className="rounded-full bg-sage-soft px-2.5 py-1 text-xs font-semibold text-sage">
+                  <span className="shrink-0 whitespace-nowrap rounded-full bg-sage-soft px-2.5 py-1 text-xs font-semibold text-sage">
                     {pkg.savingsLabel}
                   </span>
                 </div>
@@ -293,8 +293,8 @@ function CampaignContent({
             </h2>
           </div>
           <p className="text-xs text-ink-muted">
-            Pick any size or shade below — your floating bundle bar tracks
-            progress live.
+            Pick any size or color below — we&apos;ll track your bundle savings
+            as you add.
           </p>
         </div>
 
@@ -389,8 +389,8 @@ function StickyBundleBar({selectedPkg}: {selectedPkg: CampaignPackageTier}) {
                   {qty}/{selectedPkg.itemCount}
                 </strong>{' '}
                 pieces in <strong>{selectedPkg.name}</strong> — add{' '}
-                <strong className="text-accent">{remaining} more</strong> to
-                unlock {selectedPkg.savingsLabel}
+                <strong className="text-accent">{remaining} more</strong> (
+                {selectedPkg.savingsLabel})
               </span>
             ) : (
               <span className="truncate font-semibold text-sage">
@@ -441,7 +441,7 @@ function QuickBundleCard({product}: {product: BundleProduct}) {
             data={product.featuredImage}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             loading="lazy"
-            className="h-full w-full object-cover transition duration-500 hover:scale-105"
+            className="h-full w-full object-cover object-top transition duration-500 hover:scale-105"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-xs text-ink-muted">
@@ -475,7 +475,7 @@ function QuickBundleCard({product}: {product: BundleProduct}) {
                 id={`variant-${product.id}`}
                 value={selectedVariantId}
                 onChange={(e) => setSelectedVariantId(e.target.value)}
-                className="w-full cursor-pointer rounded-xl border border-border-strong bg-canvas px-3 py-2 text-xs font-medium text-ink focus:border-accent focus:outline-none"
+                className="ui-select w-full cursor-pointer rounded-xl border border-border-strong bg-canvas px-3 py-2 text-xs font-medium text-ink focus:border-accent focus:outline-none"
               >
                 {variants.map((v) => (
                   <option
