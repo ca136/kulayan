@@ -44,7 +44,7 @@ export async function loader({params, request, context}: Route.LoaderArgs) {
       termsOfService: key === 'termsOfService',
       refundPolicy: key === 'refundPolicy',
     },
-    cache: storefront.CacheLong(),
+    cache: storefront.CacheShort(),
   });
 
   const policy = data.shop?.[key];

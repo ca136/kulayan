@@ -135,6 +135,9 @@ export function Footer(_props: FooterProps) {
             <Link to="/policies/shipping-policy" className="hover:text-surface">
               Shipping
             </Link>
+            <Link to="/policies/refund-policy" className="hover:text-surface">
+              Refund Policy
+            </Link>
             <Link to="/policies/terms-of-service" className="hover:text-surface">
               Terms
             </Link>

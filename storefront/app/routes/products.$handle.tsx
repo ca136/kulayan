@@ -334,6 +334,12 @@ function ProductDetailContent({
               ? 'https://schema.org/InStock'
               : 'https://schema.org/OutOfStock',
             itemCondition: 'https://schema.org/NewCondition',
+            hasMerchantReturnPolicy: {
+              '@type': 'MerchantReturnPolicy',
+              applicableCountry: 'US',
+              returnPolicyCategory:
+                'https://schema.org/MerchantReturnNotPermitted',
+            },
             shippingDetails: {
               '@type': 'OfferShippingDetails',
               shippingDestination: {
@@ -361,6 +367,12 @@ function ProductDetailContent({
                 ? 'https://schema.org/InStock'
                 : 'https://schema.org/OutOfStock',
               itemCondition: 'https://schema.org/NewCondition',
+              hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'US',
+                returnPolicyCategory:
+                  'https://schema.org/MerchantReturnNotPermitted',
+              },
             }
           : undefined,
   };

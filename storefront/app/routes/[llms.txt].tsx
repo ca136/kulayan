@@ -55,6 +55,7 @@ export async function loader({request, context}: Route.LoaderArgs) {
     '',
     '## Policies',
     `- [Shipping Policy](${origin}/policies/shipping-policy)`,
+    `- [Refund Policy](${origin}/policies/refund-policy)`,
     `- [Privacy Policy](${origin}/policies/privacy-policy)`,
     `- [Terms of Service](${origin}/policies/terms-of-service)`,
     '',
