@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useMemo, useRef, useState} from 'react';
 import {Analytics, CartForm, Image, Money} from '@shopify/hydrogen';
 import {Link, useLoaderData, useSearchParams} from 'react-router';
 import type {Route} from './+types/products.$handle';
@@ -181,11 +181,47 @@ function ProductDetailContent({
   }, [product.images.nodes, selectedVariant]);
 
   const [activeImageUrl, setActiveImageUrl] = useState<string | null>(null);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const touchStartXRef = useRef<number | null>(null);
+
   const displayedImage =
     galleryImages.find((img) => img.url === activeImageUrl) ??
     selectedVariant?.image ??
     galleryImages[0] ??
     null;
+
+  const activeIndex = useMemo(() => {
+    if (!displayedImage) return 0;
+    const idx = galleryImages.findIndex(
+      (img) => img.url === displayedImage.url,
+    );
+    return idx >= 0 ? idx : 0;
+  }, [galleryImages, displayedImage]);
+
+  const stepGallery = (delta: -1 | 1) => {
+    if (galleryImages.length <= 1) return;
+    const nextIdx =
+      (activeIndex + delta + galleryImages.length) % galleryImages.length;
+    const nextImg = galleryImages[nextIdx];
+    if (nextImg) {
+      setActiveImageUrl(nextImg.url);
+      thumbRefs.current[nextIdx]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      });
+    }
+  };
+
+  const handleGalleryKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepGallery(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepGallery(1);
+    }
+  };
 
   const handleSelectOption = (optionName: string, value: string) => {
     const next = {...selectedOptions, [optionName]: value};
@@ -390,9 +426,25 @@ function ProductDetailContent({
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: High-Speed Editorial Gallery */}
           <div className="min-w-0 lg:col-span-7">
-            <div className="aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface ring-1 ring-border/75">
+            <div
+              className="group/gallery relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface ring-1 ring-border/75"
+              onTouchStart={(e) => {
+                touchStartXRef.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                const startX = touchStartXRef.current;
+                touchStartXRef.current = null;
+                if (startX === null) return;
+                const endX = e.changedTouches[0]?.clientX ?? startX;
+                const deltaX = endX - startX;
+                if (Math.abs(deltaX) >= 40) {
+                  stepGallery(deltaX < 0 ? 1 : -1);
+                }
+              }}
+            >
               {displayedImage ? (
                 <Image
+                  key={displayedImage.url}
                   data={displayedImage}
                   sizes="(min-width: 1024px) 55vw, 100vw"
                   fetchPriority="high"
@@ -405,18 +457,76 @@ function ProductDetailContent({
                   No product photo
                 </div>
               )}
+
+              {galleryImages.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => stepGallery(-1)}
+                    onKeyDown={handleGalleryKeyDown}
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-ink shadow-md ring-1 ring-ink/10 backdrop-blur-sm transition hover:scale-105 hover:bg-surface active:scale-95 sm:left-4"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepGallery(1)}
+                    onKeyDown={handleGalleryKeyDown}
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-ink shadow-md ring-1 ring-ink/10 backdrop-blur-sm transition hover:scale-105 hover:bg-surface active:scale-95 sm:right-4"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m9 18 6-6-6-6" />
+                    </svg>
+                  </button>
+                  <span
+                    aria-live="polite"
+                    className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] font-medium tracking-wide text-surface backdrop-blur-xs sm:bottom-4 sm:right-4"
+                  >
+                    {activeIndex + 1} / {galleryImages.length}
+                  </span>
+                </>
+              )}
             </div>
 
             {galleryImages.length > 1 && (
               <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-6 sm:gap-3 sm:overflow-visible sm:pb-0">
                 {galleryImages.map((img, i) => {
-                  const isActive = displayedImage?.url === img.url;
+                  const isActive = i === activeIndex;
                   return (
                     <button
                       key={img.id ?? img.url}
+                      ref={(el) => {
+                        thumbRefs.current[i] = el;
+                      }}
                       type="button"
                       onClick={() => setActiveImageUrl(img.url)}
+                      onKeyDown={handleGalleryKeyDown}
                       aria-label={`View photo ${i + 1}`}
+                      aria-current={isActive ? 'true' : undefined}
                       className={`aspect-[4/5] w-16 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 bg-linen transition sm:w-auto ${
                         isActive
                           ? 'border-accent'
