@@ -1,3 +1,4 @@
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {Image} from '@shopify/hydrogen';
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/_index';
@@ -60,10 +61,38 @@ export default function HomePage() {
   const {collections, products} = useLoaderData<typeof loader>();
   const ratingSummary = getShopRatingSummary();
   const featuredReviews = getFeaturedShopReviews();
-  const heroImage =
-    products.find((p) => p.featuredImage)?.featuredImage ??
-    collections.find((c: any) => c.image)?.image ??
-    null;
+
+  const heroSlides = useMemo(() => {
+    const withImages = products.filter((p) => Boolean(p.featuredImage?.url));
+    // Reorder so kimono robes and wrap tops appear early alongside the cowl neck tee
+    const ordered = [
+      ...withImages.filter((p) => /cowl/i.test(p.title)),
+      ...withImages.filter((p) => /kimono|robe/i.test(p.title)),
+      ...withImages.filter((p) => /wrap/i.test(p.title)),
+      ...withImages.filter((p) => /panties|boybrief/i.test(p.title)),
+      ...withImages.filter((p) => /legging/i.test(p.title)),
+      ...withImages,
+    ];
+    const seen = new Set<string>();
+    const slides: Array<{
+      id: string;
+      handle: string;
+      title: string;
+      image: NonNullable<ProductCardData['featuredImage']>;
+    }> = [];
+    for (const p of ordered) {
+      if (!p.featuredImage?.url || seen.has(p.featuredImage.url)) continue;
+      seen.add(p.featuredImage.url);
+      slides.push({
+        id: p.id,
+        handle: p.handle,
+        title: p.title,
+        image: p.featuredImage,
+      });
+      if (slides.length >= 6) break;
+    }
+    return slides;
+  }, [products]);
 
   return (
     <div>
@@ -114,30 +143,7 @@ export default function HomePage() {
           </div>
 
           <div className="min-w-0 lg:col-span-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface shadow-xl shadow-ink/6 ring-1 ring-border/80 sm:aspect-[5/4] lg:aspect-[4/5]">
-              {heroImage ? (
-                <Image
-                  data={heroImage}
-                  sizes="(min-width: 1024px) 46vw, 95vw"
-                  fetchPriority="high"
-                  loading="eager"
-                  decoding="sync"
-                  className="h-full w-full object-cover object-top"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-linen text-sm text-ink-muted">
-                  Featured collection photography
-                </div>
-              )}
-              <div className="pointer-events-none absolute inset-x-4 bottom-4 rounded-2xl border border-border/80 bg-surface/95 px-5 py-4 shadow-lg shadow-ink/10 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
-                  7,400+ Orders · Small-Batch Studio
-                </p>
-                <p className="mt-1 text-sm font-medium text-ink">
-                  Mix any 3+ pieces and save 15% — or 5+ pieces for 20% off.
-                </p>
-              </div>
-            </div>
+            <HeroPhotoCarousel slides={heroSlides} />
           </div>
         </div>
       </section>
@@ -372,6 +378,179 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+interface HeroSlide {
+  id: string;
+  handle: string;
+  title: string;
+  image: NonNullable<ProductCardData['featuredImage']>;
+}
+
+function HeroPhotoCarousel({slides}: {slides: HeroSlide[]}) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const count = slides.length;
+  const currentIdx = count > 0 ? activeIdx % count : 0;
+  const current = slides[currentIdx] ?? null;
+
+  useEffect(() => {
+    if (count <= 1 || paused) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % count);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [count, paused]);
+
+  const step = (delta: -1 | 1) => {
+    if (count <= 1) return;
+    setActiveIdx((prev) => (prev + delta + count) % count);
+  };
+
+  return (
+    <div
+      className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-surface shadow-xl shadow-ink/6 ring-1 ring-border/80 sm:aspect-[5/4] lg:aspect-[4/5]"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={(e) => {
+        touchStartXRef.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const startX = touchStartXRef.current;
+        touchStartXRef.current = null;
+        if (startX === null) return;
+        const deltaX = (e.changedTouches[0]?.clientX ?? startX) - startX;
+        if (Math.abs(deltaX) >= 40) {
+          step(deltaX < 0 ? 1 : -1);
+        }
+      }}
+    >
+      {count > 0 ? (
+        slides.map((slide, idx) => {
+          const isActive = idx === currentIdx;
+          return (
+            <Link
+              key={slide.id}
+              to={`/products/${slide.handle}`}
+              prefetch="intent"
+              aria-hidden={!isActive}
+              tabIndex={isActive ? 0 : -1}
+              className={`absolute inset-0 block transition-opacity duration-700 ${
+                isActive
+                  ? 'z-[1] opacity-100'
+                  : 'pointer-events-none z-0 opacity-0'
+              }`}
+            >
+              <Image
+                data={slide.image}
+                sizes="(min-width: 1024px) 46vw, 95vw"
+                fetchPriority={idx === 0 ? 'high' : 'low'}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding={idx === 0 ? 'sync' : 'async'}
+                className="h-full w-full object-cover object-top"
+              />
+            </Link>
+          );
+        })
+      ) : (
+        <div className="flex h-full w-full items-center justify-center bg-linen text-sm text-ink-muted">
+          Featured collection photography
+        </div>
+      )}
+
+      {count > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={() => step(-1)}
+            aria-label="Previous featured photo"
+            className="absolute left-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-ink shadow-md ring-1 ring-ink/10 backdrop-blur-sm transition hover:scale-105 hover:bg-surface active:scale-95 sm:left-4"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            onClick={() => step(1)}
+            aria-label="Next featured photo"
+            className="absolute right-3 top-1/2 z-10 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-ink shadow-md ring-1 ring-ink/10 backdrop-blur-sm transition hover:scale-105 hover:bg-surface active:scale-95 sm:right-4"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </>
+      )}
+
+      <div className="absolute inset-x-4 bottom-4 z-10 rounded-2xl border border-border/80 bg-surface/95 px-5 py-4 shadow-lg shadow-ink/10 backdrop-blur-md sm:inset-x-6 sm:bottom-6">
+        <div className="flex items-center justify-between gap-3">
+          <p className="truncate text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+            {current ? current.title : '7,400+ Orders · Small-Batch Studio'}
+          </p>
+          {count > 1 && (
+            <div
+              className="flex shrink-0 items-center gap-1.5"
+              role="tablist"
+              aria-label="Featured photos"
+            >
+              {slides.map((slide, idx) => {
+                const isActive = idx === currentIdx;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show ${slide.title}`}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`h-2 cursor-pointer rounded-full transition-all ${
+                      isActive
+                        ? 'w-5 bg-accent'
+                        : 'w-2 bg-border-strong hover:bg-ink-muted'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </div>
+        <p className="mt-1 text-sm font-medium text-ink">
+          Mix any 3+ pieces and save 15% — or 5+ pieces for 20% off.
+        </p>
+      </div>
     </div>
   );
 }

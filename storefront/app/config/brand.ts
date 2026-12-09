@@ -61,7 +61,7 @@ export const BRAND_CONFIG = {
     {
       title: 'Wrinkle-Free Travel Kimonos',
       description:
-        'Machine-washable silky robes that pack effortlessly, photograph beautifully on wedding mornings, and wear year-round.',
+        'Machine-washable silky robes that pack effortlessly, photograph beautifully on wedding mornings, and can be worn year-round.',
     },
     {
       title: 'Small-Batch Since 2009',
