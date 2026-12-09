@@ -44,14 +44,14 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
     secondaryCtaTo: '/collections/kimono-robes',
     heroBadge: 'Ships in 1–2 business days · Machine washable · Mix & match sizes',
     featuredCollectionHandle: 'kimono-robes',
-    colorPaletteTitle: 'Curated Wedding Morning Shades',
+    colorPaletteTitle: 'Signature Kimono Robe Shades',
     colorPalette: [
-      {name: 'Bridal Ivory', hex: '#f6f1e5'},
-      {name: 'Champagne', hex: '#eadbc8'},
-      {name: 'Dusty Rose', hex: '#c78c93'},
-      {name: 'Sage Green', hex: '#8c9e86'},
-      {name: 'Terracotta', hex: '#b85c42'},
-      {name: 'Deep Espresso', hex: '#3d281f'},
+      {name: 'French Blue', hex: '#3b537a'},
+      {name: 'Teal Blue', hex: '#2a6f75'},
+      {name: 'Ruby Red', hex: '#981f38'},
+      {name: 'Hot Pink', hex: '#d93877'},
+      {name: 'Lotus Purple', hex: '#6b457d'},
+      {name: 'Golden Yellow', hex: '#d6a42b'},
     ],
     packages: [
       {
@@ -62,8 +62,8 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         savingsLabel: 'Save 15%',
         highlights: [
           'Mix any sizes across your group (XS/S–3X/4XL in robes, XS–XL in apparel)',
-          'Coordinate matching or complementary shades',
-          'Free priority U.S. shipping included',
+          'Coordinate matching prints or jewel tones',
+          'Free U.S. shipping included ($70+)',
         ],
       },
       {
@@ -75,8 +75,8 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         savingsLabel: 'Save 20%',
         recommended: true,
         highlights: [
-          'Ivory bride piece + 4 bridesmaid shades',
-          'Each piece individually folded in gift-ready wrap',
+          'Mix matching prints or coordinated jewel tones',
+          'Combine short, knee-length, or long robe styles',
           'Easy size exchanges within 14 days on unworn regular apparel',
         ],
       },
@@ -89,7 +89,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         highlights: [
           'Ideal for bride, bridesmaids & mothers of the couple',
           'Mix robes, wrap tops, and organic lounge essentials',
-          'Expedited fulfillment from our California studio',
+          'In-stock pieces ship from our California studio',
         ],
       },
     ],
@@ -109,9 +109,9 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
     ],
     testimonial: {
       quote:
-        'I ordered five bamboo sets for my wedding morning and every single bridesmaid texted me weeks later saying it’s the softest thing they own.',
-      author: 'Claire T.',
-      detail: 'Ordered 5 sets · Sage & Ivory',
+        'The material is so smooth, stretchy, and durable. I spent hours the day that I got it playing around with different styles for wearing it. This is so cool!',
+      author: 'Verified Etsy Buyer',
+      detail: '5-Star Review · 2,237+ Verified Etsy Reviews',
     },
     faqs: [
       {
@@ -142,14 +142,14 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
     secondaryCtaTo: '/collections/organic-tops-and-wraps',
     heroBadge: 'Save up to 20% when you bundle 3+ or 5+ pieces',
     featuredCollectionHandle: 'organic-tops-and-wraps',
-    colorPaletteTitle: 'Everyday Earth-Toned Palette',
+    colorPaletteTitle: 'Signature Organic Bamboo Shades',
     colorPalette: [
-      {name: 'Jet Black', hex: '#1c1917'},
-      {name: 'Oatmeal', hex: '#dfd6c7'},
-      {name: 'Sage', hex: '#8c9e86'},
-      {name: 'Terracotta', hex: '#b85c42'},
-      {name: 'Charcoal', hex: '#3b3d40'},
-      {name: 'Dusty Rose', hex: '#c78c93'},
+      {name: 'Black', hex: '#171417'},
+      {name: 'Blackberry', hex: '#522b47'},
+      {name: 'Earth Red', hex: '#9e423b'},
+      {name: 'Blue Indigo', hex: '#3b537a'},
+      {name: 'Magenta', hex: '#a93769'},
+      {name: 'Cream', hex: '#f3ece1'},
     ],
     packages: [
       {
@@ -161,7 +161,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         highlights: [
           'Mix any styles, colors & sizes',
           'Certified organic bamboo & cotton blend',
-          'Ships fast in plastic-free packaging',
+          'Ships in 1–2 business days from California',
         ],
       },
       {
@@ -187,7 +187,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         highlights: [
           'Combine undies, wrap tops & loungewear',
           'Breathable 67% bamboo & 28% organic cotton knit',
-          'Free U.S. shipping + priority studio fulfillment',
+          'Qualifies for free U.S. shipping',
         ],
       },
     ],
@@ -207,9 +207,9 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
     ],
     testimonial: {
       quote:
-        'Switched my entire drawer to Kulayan. The organic cotton-bamboo blend feels weightless and holds up better than brands twice the price.',
-      author: 'Hannah M.',
-      detail: 'Verified Repeat Buyer · 6+ pieces',
+        'These are the best underwear I have found, they fit great providing plenty of coverage and being so soft!',
+      author: 'Verified Etsy Buyer',
+      detail: 'Organic Bamboo Mid-Rise Everyday Panties',
     },
     faqs: [
       {

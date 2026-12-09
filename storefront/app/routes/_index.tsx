@@ -202,8 +202,8 @@ export default function HomePage() {
                 Bridal getting-ready sets they&apos;ll actually wear again.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                Coordinate silky kimono robes and soft organic lounge essentials
-                in sage, ivory, dusty rose, or terracotta — ships in 1–2
+                Coordinate silky floral, paisley, and jewel-toned kimono robes
+                in French blue, teal, ruby red, purple, and more — ships in 1–2
                 business days with group savings up to 25%.
               </p>
             </div>

@@ -80,7 +80,7 @@ function SearchAside() {
               id="drawer-search"
               name="q"
               type="search"
-              placeholder="Search boybriefs, robes, sage, wrap top..."
+              placeholder="Search kimono robes, boybriefs, blackberry, wrap top..."
               className="flex-1 rounded-full border border-border-strong bg-canvas px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none"
             />
             <button
