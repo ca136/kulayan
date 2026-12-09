@@ -22,7 +22,7 @@ export async function loader({request, context}: Route.LoaderArgs) {
     '',
     `> ${BRAND_CONFIG.tagline}`,
     `> ${BRAND_CONFIG.locationNote} | Rating: ${rating.score}/5 (${rating.countLabel})`,
-    `> Free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold} | 14-day returns & exchanges on unworn regular apparel | Bundle savings: ${BRAND_CONFIG.bundleTiers.map((t) => t.label).join(', ')}`,
+    `> Free U.S. shipping on orders of $${BRAND_CONFIG.freeShippingThreshold}+ | Bundle savings: ${BRAND_CONFIG.bundleTiers.map((t) => t.label).join(', ')}`,
     '',
     '## Size Guide (Inches)',
     '| Size | US | Bust | Waist | Hip |',

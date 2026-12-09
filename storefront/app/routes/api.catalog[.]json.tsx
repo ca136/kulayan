@@ -29,10 +29,6 @@ export async function loader({request, context}: Route.LoaderArgs) {
         freeThresholdUsd: BRAND_CONFIG.freeShippingThreshold,
         dispatchWindow: '1-2 business days from California',
       },
-      returns: {
-        windowDays: 14,
-        policyUrl: `${origin}/policies/refund-policy`,
-      },
       bundleTiers: BRAND_CONFIG.bundleTiers,
       sizeGuide: BRAND_CONFIG.sizeGuide,
     },

@@ -288,18 +288,10 @@ function ProductDetailContent({
   const fabricLabel = isKimono
     ? 'Lightweight Travel Faux Silk'
     : '67% Bamboo · 28% Organic Cotton';
-  const returnLabel = isUndies
-    ? 'Final Sale (Intimates)'
-    : isKimono
-      ? 'Final Sale (Promo)'
-      : '14-Day Returns & Exchanges';
   const careText = isKimono
     ? 'Lightweight, wrinkle-free faux silk that packs effortlessly for travel and bridal mornings. Wash cold with like colors before first wear and hang dry.'
     : 'Our signature 67% bamboo, 28% certified organic cotton, and 5% spandex jersey knit. Machine wash cold on gentle cycle and lay flat or hang dry.';
-  const shippingPolicyText =
-    isKimono || isUndies
-      ? `In-stock pieces ship in 1–2 business days from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. ${isUndies ? 'For hygiene reasons, intimate items are non-refundable.' : 'Discounted kimono robes are final sale.'}`
-      : `In-stock pieces ship in 1–2 business days from our California studio with free U.S. shipping over $${BRAND_CONFIG.freeShippingThreshold}. Returns and exchanges are accepted on unworn items — contact us within 7 days of delivery and ship back within 14 days.`;
+  const shippingText = `In-stock pieces ship in 1–2 business days from our California studio, with free U.S. shipping on orders of $${BRAND_CONFIG.freeShippingThreshold} or more.`;
 
   // Rich Product JSON-LD (Google Merchant / Shopping + AI Shopping Agents)
   const prices = variants.map((v) => Number.parseFloat(v.price.amount));
@@ -342,13 +334,6 @@ function ProductDetailContent({
               ? 'https://schema.org/InStock'
               : 'https://schema.org/OutOfStock',
             itemCondition: 'https://schema.org/NewCondition',
-            hasMerchantReturnPolicy: {
-              '@type': 'MerchantReturnPolicy',
-              applicableCountry: 'US',
-              returnPolicyCategory:
-                'https://schema.org/MerchantReturnFiniteReturnWindow',
-              merchantReturnDays: 14,
-            },
             shippingDetails: {
               '@type': 'OfferShippingDetails',
               shippingDestination: {
@@ -810,10 +795,9 @@ function ProductDetailContent({
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-ink-muted">
                   <span>
-                    ✓ Free Shipping ${BRAND_CONFIG.freeShippingThreshold}+
+                    ✓ Free U.S. Shipping ${BRAND_CONFIG.freeShippingThreshold}+
                   </span>
-                  <span>✓ Ships in 1–2 Days</span>
-                  <span>✓ {returnLabel}</span>
+                  <span>✓ Ships in 1–2 Business Days</span>
                 </div>
               </div>
 
@@ -836,8 +820,10 @@ function ProductDetailContent({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-muted">Policy</dt>
-                  <dd className="mt-0.5 font-medium text-ink">{returnLabel}</dd>
+                  <dt className="text-ink-muted">Dispatch</dt>
+                  <dd className="mt-0.5 font-medium text-ink">
+                    1–2 Business Days (CA)
+                  </dd>
                 </div>
               </dl>
 
@@ -861,9 +847,9 @@ function ProductDetailContent({
                   </div>
                 </details>
                 <details>
-                  <summary>Shipping &amp; Returns</summary>
+                  <summary>Shipping</summary>
                   <div className="pb-5 pl-5 text-sm leading-relaxed text-ink-muted">
-                    {shippingPolicyText}
+                    {shippingText}
                   </div>
                 </details>
               </div>

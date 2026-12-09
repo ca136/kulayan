@@ -233,7 +233,13 @@ function CampaignContent({
           </p>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div
+          className={`mt-8 grid gap-5 ${
+            campaign.packages.length === 2
+              ? 'mx-auto max-w-4xl md:grid-cols-2'
+              : 'md:grid-cols-3'
+          }`}
+        >
           {campaign.packages.map((pkg) => {
             const isSelected = pkg.id === selectedPkg.id;
             return (

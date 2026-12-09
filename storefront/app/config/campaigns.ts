@@ -63,7 +63,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         highlights: [
           'Mix any sizes across your group (XS/S–3X/4XL in robes, XS–XL in apparel)',
           'Coordinate matching prints or jewel tones',
-          'Free U.S. shipping included ($70+)',
+          'Free U.S. shipping included ($75+)',
         ],
       },
       {
@@ -77,7 +77,7 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         highlights: [
           'Mix matching prints or coordinated jewel tones',
           'Combine short, knee-length, or long robe styles',
-          'Easy size exchanges within 14 days on unworn regular apparel',
+          'Ships in 1–2 business days from our California studio',
         ],
       },
       {
@@ -124,11 +124,6 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         answer:
           'Because Kulayan pieces are produced in small batches, once a color or size sells out it may not restock. In-stock orders ship within 1–2 business days from California.',
       },
-      {
-        question: 'What if a bridesmaid needs a different size?',
-        answer:
-          'We offer easy 14-day returns and exchanges on unworn regular apparel — contact us within 7 days of delivery. Discounted kimono robes are final sale.',
-      },
     ],
   },
   'essentials-bundle': {
@@ -165,25 +160,13 @@ export const CAMPAIGNS: Record<string, CampaignConfig> = {
         ],
       },
       {
-        id: 'weekday-five',
-        name: 'The 5-Piece Rotation',
-        subtitle: 'A full week of breathable comfort',
-        badge: 'Best Value',
-        itemCount: 5,
-        savingsLabel: 'Save 20%',
-        recommended: true,
-        highlights: [
-          'Our most popular everyday pack',
-          'Qualifies for free U.S. shipping',
-          '14-day returns & exchanges on unworn apparel',
-        ],
-      },
-      {
         id: 'wardrobe-seven',
         name: 'The Complete Drawer Refresh',
         subtitle: '7+ organic essentials',
+        badge: 'Best Value',
         itemCount: 7,
         savingsLabel: 'Save 20%',
+        recommended: true,
         highlights: [
           'Combine undies, wrap tops & loungewear',
           'Breathable 67% bamboo & 28% organic cotton knit',

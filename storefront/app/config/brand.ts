@@ -33,8 +33,8 @@ export const BRAND_CONFIG = {
     'Vibrant organic bamboo essentials and silky travel kimono robes, designed in California and ethically sewn in small batches.',
   locationNote: 'Designed in California · Small-batch made in Manila since 2009',
   announcement:
-    'Free U.S. shipping over $70 · 7,400+ orders shipped · Organic bamboo & silky travel kimonos',
-  freeShippingThreshold: 70,
+    'Free U.S. shipping over $75 · 7,400+ orders shipped · Organic bamboo & silky travel kimonos',
+  freeShippingThreshold: 75,
   currencySymbol: '$',
   ratingSummary: {
     score: '4.8',
@@ -50,6 +50,7 @@ export const BRAND_CONFIG = {
   bundleTiers: [
     {minItems: 3, discountPercent: 15, label: '3+ items · Save 15%'},
     {minItems: 5, discountPercent: 20, label: '5+ items · Save 20%'},
+    {minItems: 8, discountPercent: 25, label: '8+ items · Save 25%'},
   ] satisfies BundleTier[],
   trustPillars: [
     {
@@ -68,7 +69,7 @@ export const BRAND_CONFIG = {
         'Designed in California and ethically sewn in Manila, with 7,400+ orders shipped.',
     },
     {
-      title: 'Free U.S. Shipping $70+',
+      title: 'Free U.S. Shipping $75+',
       description:
         'In-stock pieces ship from our California studio within 1–2 business days.',
     },
@@ -98,11 +99,6 @@ export const BRAND_CONFIG = {
       question: 'How do I choose colors for multi-pack undies?',
       answer:
         'Before clicking Add to Bag on the product page, use the Color Preference field to list your favorite shades (for example: Blackberry, Earth Red, Black). Leave it blank and we’ll hand-pick a balanced assortment from our in-stock colors.',
-    },
-    {
-      question: 'What is your return & exchange policy?',
-      answer:
-        'We gladly accept returns and exchanges on unworn regular apparel — just contact us within 7 days of delivery and ship items back within 14 days. For hygiene reasons, intimate items (undies) are final sale; discounted kimono robes and final-sale items are also non-refundable.',
     },
   ],
   featuredReviews: [

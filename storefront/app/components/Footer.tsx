@@ -105,19 +105,16 @@ export function Footer(_props: FooterProps) {
 
         <div className="md:col-span-4">
           <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-canvas/60">
-            Craft &amp; Policies
+            Craft &amp; Shipping
           </h3>
           <ul className="mt-4 space-y-2.5 text-sm text-canvas/85">
             <li>
-              Free U.S. shipping on orders over $
-              {BRAND_CONFIG.freeShippingThreshold}
+              Free U.S. shipping on orders of $
+              {BRAND_CONFIG.freeShippingThreshold}+
             </li>
             <li>67% Bamboo · 28% Organic Cotton · 5% Spandex essentials</li>
             <li>Machine-washable, suitcase-friendly silky kimono robes</li>
-            <li>
-              14-day returns on regular apparel (intimates &amp; discounted
-              kimonos final sale)
-            </li>
+            <li>In-stock orders ship in 1–2 business days from California</li>
           </ul>
         </div>
       </div>
@@ -137,9 +134,6 @@ export function Footer(_props: FooterProps) {
             </Link>
             <Link to="/policies/shipping-policy" className="hover:text-surface">
               Shipping
-            </Link>
-            <Link to="/policies/refund-policy" className="hover:text-surface">
-              Returns
             </Link>
             <Link to="/policies/terms-of-service" className="hover:text-surface">
               Terms

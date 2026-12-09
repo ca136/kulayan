@@ -17,10 +17,20 @@ export function CartDrawerContent({
   const lines = cart?.lines?.nodes ?? [];
   const totalQty = cart?.totalQuantity ?? 0;
   const subtotal = Number.parseFloat(cart?.cost?.subtotalAmount?.amount ?? '0');
+  const total = Number.parseFloat(
+    cart?.cost?.totalAmount?.amount ??
+      cart?.cost?.subtotalAmount?.amount ??
+      '0',
+  );
+  const savings = Math.max(0, subtotal - total);
+  const effectiveSubtotal = savings > 0.005 ? total : subtotal;
 
   const freeShipThreshold = BRAND_CONFIG.freeShippingThreshold;
-  const amountToFreeShip = Math.max(0, freeShipThreshold - subtotal);
-  const freeShipProgress = Math.min(100, (subtotal / freeShipThreshold) * 100);
+  const amountToFreeShip = Math.max(0, freeShipThreshold - effectiveSubtotal);
+  const freeShipProgress = Math.min(
+    100,
+    (effectiveSubtotal / freeShipThreshold) * 100,
+  );
 
   const nextBundleTier = BRAND_CONFIG.bundleTiers.find(
     (tier) => totalQty < tier.minItems,
@@ -322,18 +332,44 @@ export function CartDrawerContent({
           </CartForm>
         </details>
 
-        <div className="flex items-center justify-between text-sm">
-          <span className="text-ink-muted">Subtotal</span>
-          <span className="text-base font-semibold text-ink">
-            {cart?.cost?.subtotalAmount ? (
-              <Money as="span" data={cart.cost.subtotalAmount} />
-            ) : (
-              '—'
-            )}
-          </span>
+        <div className="space-y-1.5 text-sm">
+          <div className="flex items-center justify-between">
+            <span className="text-ink-muted">Subtotal</span>
+            <span
+              className={
+                savings > 0.005
+                  ? 'text-sm text-ink-muted'
+                  : 'text-base font-semibold text-ink'
+              }
+            >
+              {cart?.cost?.subtotalAmount ? (
+                <Money as="span" data={cart.cost.subtotalAmount} />
+              ) : (
+                '—'
+              )}
+            </span>
+          </div>
+          {savings > 0.005 && (
+            <>
+              <div className="flex items-center justify-between text-xs font-medium text-sage">
+                <span>Automatic Bundle Savings</span>
+                <span>−${savings.toFixed(2)}</span>
+              </div>
+              <div className="flex items-center justify-between border-t border-border pt-1.5">
+                <span className="font-medium text-ink">Estimated Total</span>
+                <span className="text-base font-semibold text-ink">
+                  {cart?.cost?.totalAmount ? (
+                    <Money as="span" data={cart.cost.totalAmount} />
+                  ) : (
+                    `$${total.toFixed(2)}`
+                  )}
+                </span>
+              </div>
+            </>
+          )}
         </div>
         <p className="mt-1 text-xs text-ink-muted">
-          Taxes &amp; automatic bundle discounts calculated at checkout.
+          Taxes &amp; shipping calculated at checkout.
         </p>
 
         {cart?.checkoutUrl && (
